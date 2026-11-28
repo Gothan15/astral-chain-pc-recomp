@@ -244,8 +244,15 @@ void vk_hdr_draw(VkExec *ex, const VkPipeInfo *info) {
 
 // Frame generation's HUD-less picture (vk_dlssg_capture): before a draw that writes a window texture the scene pass
 // drew into (the first HUD draw; vk_exec_draw.c prepare_draw, before its pass begins), the open pass ends and the
-// window texture, the anti-aliased scene without the HUD, is copied; the draw's pass then begins again, loading it.
+// copy of the window texture, the anti-aliased scene without the HUD, falls due. The copy itself is recorded a
+// moment later, in vk_exec_pass_begin after vk_preset_pass (vk_hdr_capture_flush): the ELZELDAPA preset is drawn
+// over that same scene at that same boundary, and frame generation interpolates between these copies, so a copy
+// taken here would leave the generated frames without the preset while the real ones carry it (the picture
+// strobes between the two). The draw's pass then begins, loading the texture as before.
 // Without such a draw (no HUD this frame) the window texture itself is HUD-less at the present.
+static struct { VkImage win; VkFormat fmt; uint32_t w, h; int r; } cap_owed;   // a due copy, recorded by the flush
+static int cap_owed_on;
+
 void vk_hdr_before_draw(VkExec *ex) {
     if (!__atomic_load_n(&g_cap_pending, __ATOMIC_RELAXED)) return;   // every draw: a plain load, no locked op
     for (int c = 0; c < 8; c++) {
@@ -258,18 +265,29 @@ void vk_hdr_before_draw(VkExec *ex) {
         plat_mutex_unlock(&rec_lock);
         if (r < 0) continue;
         vk_exec_pass_end(ex);
-        int ok = vk_dlssg_capture(ex->cb, t->image, t->img->format, t->img->width, t->img->height);
-        ex->recorded += 3;
-        plat_mutex_lock(&rec_lock);
-        if (recs[r].win == t->image && ok) recs[r].cap = 2;
-        plat_mutex_unlock(&rec_lock);
+        cap_owed.win = t->image, cap_owed.fmt = t->img->format, cap_owed.w = t->img->width,
+        cap_owed.h = t->img->height, cap_owed.r = r, cap_owed_on = 1;
         return;
     }
+}
+
+// The due copy, recorded from vk_exec_pass_begin right after vk_preset_pass has had its turn at the pass about to
+// begin: still before that pass's draws (the HUD) write the window texture, but after the preset was drawn over
+// the scene, so the copy frame generation interpolates from carries the preset like the presented picture does.
+void vk_hdr_capture_flush(VkExec *ex) {
+    if (!cap_owed_on) return;
+    cap_owed_on = 0;
+    int ok = vk_dlssg_capture(ex->cb, cap_owed.win, cap_owed.fmt, cap_owed.w, cap_owed.h);
+    ex->recorded += 3;
+    plat_mutex_lock(&rec_lock);
+    if (recs[cap_owed.r].win == cap_owed.win && ok) recs[cap_owed.r].cap = 2;
+    plat_mutex_unlock(&rec_lock);
 }
 
 // Also for frame generation (vk_dlssg.c), with or without HDR output: fg, when not NULL, gets the fresh scene whether or not the
 // swapchain is HDR10 (its HUD-less picture), with its format and size.
 void vk_hdr_present_source(const VkTexImage *win, VkImage *scene, VkFormat *format, VkFgScene *fg) {
+    cap_owed_on = 0;   // a due copy the pass begin never took is stale by the present: drop it
     *scene = VK_NULL_HANDLE;
     if (fg) fg->image = VK_NULL_HANDLE;
     if (!vk_hdr_wanted() && !(fg && vk_dlssg_scene_wanted())) return;
