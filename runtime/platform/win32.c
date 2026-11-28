@@ -335,10 +335,10 @@ uint64_t plat_counter_hz(void) { return qpc_freq(); }
 // The default timer tick is 15.6 ms; a 1 ms wait would cost a full tick.
 void plat_timer_1ms(void) { timeBeginPeriod(1); }
 void plat_console_hide(void) {   // el registro sigue en el archivo de logs
-    // La ventana es de la sesión de consola, no de este proceso: si el arranque se re-ejecutó
-    // (plat_reexec), el padre sigue vivo esperando al hijo y enganchado a la misma consola, así
-    // que FreeConsole de este proceso no la cierra y quedaba visible toda la partida. Se oculta
-    // la ventana misma antes de desengancharse.
+    // La ventana es de la sesión de consola, no de este proceso: si el juego se lanzó desde un
+    // terminal, esa shell sigue enganchada a la misma consola y FreeConsole de este proceso no
+    // la cierra (el padre de una re-ejecución ya se desengancha al lanzar al hijo, en
+    // plat_reexec). Se oculta la ventana misma antes de desengancharse.
     HWND w = GetConsoleWindow();
     if (w) ShowWindow(w, SW_HIDE);
     FreeConsole();
@@ -825,6 +825,14 @@ void plat_reexec(void) {
         ExitProcess(70);
     }
     CloseHandle(pi.hThread);
+    // The parent only waits from here on: it never writes to the console again, so it lets go
+    // of it now. Left attached, it would keep the console session alive for the whole game and
+    // the child's plat_console_hide could not close the window where hiding does not work
+    // (Windows Terminal: the handle GetConsoleWindow returns is not the terminal's window, so
+    // SW_HIDE does nothing to it and the console stayed on screen whenever the start had
+    // re-run). With the parent detached, the child's FreeConsole is the last one and the
+    // window goes with it.
+    FreeConsole();
     WaitForSingleObject(pi.hProcess, INFINITE);
     DWORD code = 70;
     GetExitCodeProcess(pi.hProcess, &code);
