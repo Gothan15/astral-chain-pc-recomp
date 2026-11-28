@@ -53,7 +53,7 @@ static const char *const known[] = {
     "REPLAY_CHECK", "RES", "RES1062", "RESOLVE_CHECK", "RESTART_WAIT", "ROMFS", "ROMFS_INDEX", "ROMFS_MMAP", "ROMFS_MODS", "ROMFS_PATCHES",
     "ROMFS_PROOF_DIR", "ROMFS_VERIFY", "RSTICK_DEADZONE", "RUMBLE", "RUMBLE_CURVE", "RUMBLE_STRENGTH", "RUMBLE_TRIGGERS", "SHADER_CACHE",
     "SHADER_MEMO", "SHADOW", "SHADOW_RANGE", "SHADOW_RES", "SHADOW_SCALE", "SHADOW_SNAP", "SHARED_FONTS", "SHARPNESS", "SHOTS", "SHOTS_DIR",
-    "SHOTS_FULL", "SKIP_FS", "SKIP_VS", "SPEED_PROBE", "SPIN", "SPIN_HANDOFF_US", "SPIN_SLEEP_US", "SPLIT_DRAWS", "SPLIT_US", "SPRINT_TOGGLE", "STICK_DEADZONE", "STICK_SENS",
+    "SHOTS_FULL", "SKIP_FS", "SKIP_VS", "SPEED_PROBE", "SPIN", "SPIN_HANDOFF_US", "SPIN_SLEEP_US", "SPLIT_DRAWS", "SPLIT_US", "SPRINT_HOLD", "STICK_DEADZONE", "STICK_SENS",
     "SWKBD_ANSWER",
     "SWKBD_TEST", "TARGET_COMPRESSION", "TEST_AUDIO_STALL", "TEST_FREEZE", "TEST_HITCH", "TEST_PAD", "TEST_PREPARE_SHADERS", "TEX_ALIAS", "TEX_CACHE_MB", "TEX_LOD_BIAS", "TEX_MEMO", "TEX_MIP_SKIP", "TEX_PREFETCH", "TEX_VRAM_PRESSURE", "TIMER_1MS", "TRACE", "TRIGGER_THRESHOLD", "UBO_DEDUPE", "UBO_SNAPSHOT", "UPSCALER", "UPSCALER_PREWARM", "UPSCALING", "UPSCALING_FAIL",
     "UPSCALING_QUALITY", "VERIFY_MIB", "VK_DYN_A2C", "VK_DYN_VERTEX", "VK_NO_FLOAT64",
@@ -95,7 +95,7 @@ static const struct { const char *key, *section; } sections[] = {
     {"PAD_LAYOUT", "input"}, {"PROMPTS", "input"}, {"STICK_DEADZONE", "input"}, {"LSTICK_DEADZONE", "input"}, {"RSTICK_DEADZONE", "input"},
     {"TRIGGER_THRESHOLD", "input"}, {"STICK_SENS", "input"},
     {"MOUSE_CAMERA", "input"}, {"MOUSE_SENS", "input"}, {"WALK_KEY", "input"}, {"WALK_SCALE", "input"},
-    {"CROUCH_SEPARATE", "input"}, {"SPRINT_TOGGLE", "input"}, {"INPUT_RECORD", "input"},
+    {"CROUCH_SEPARATE", "input"}, {"SPRINT_HOLD", "input"}, {"INPUT_RECORD", "input"},
     {"BIND_A", "input"}, {"BIND_B", "input"}, {"BIND_X", "input"}, {"BIND_Y", "input"}, {"BIND_LCLICK", "input"},
     {"BIND_RCLICK", "input"}, {"BIND_L", "input"}, {"BIND_R", "input"}, {"BIND_ZL", "input"}, {"BIND_ZR", "input"},
     {"BIND_PLUS", "input"}, {"BIND_MINUS", "input"}, {"BIND_LEFT", "input"}, {"BIND_UP", "input"},
@@ -193,7 +193,7 @@ static const CfgMeta metas[] = {
     {"MOUSE_CAMERA", "sparrow", "sparrow|puddz", LIVE}, {"MOUSE_SENS", "1", "0..10", LIVE},
     {"WALK_KEY", "none", NULL, LIVE}, {"WALK_SCALE", "0.51", "0.2..0.9", LIVE},
     {"CROUCH_SEPARATE", "0", "0|1", LIVE},   // input.c: agacharse con su propio botón, no con la pulsación del stick
-    {"SPRINT_TOGGLE", "0", "0|1", LIVE},   // input.c: correr con alternar en vez de mantener la pulsación
+    {"SPRINT_HOLD", "0", "0|1", LIVE},   // input.c: correr manteniendo la pulsación en vez de alternar
     {"MENU_LANG", "", NULL, LIVE}, {"LANG_DIR", "", NULL, RESTART},
     {"AMIIBO_DIR", "", NULL, LIVE},
     // Advanced: scheduling

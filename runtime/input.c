@@ -306,32 +306,40 @@ static void walk_get(void) {
     }
 }
 
-// ---- correr: mantener o alternar (AC_SPRINT_TOGGLE)
-// En el juego se corre manteniendo pulsado el stick izquierdo mientras se mueve. Con el ajuste
-// activo, la pulsación se convierte en un interruptor: una pulsación empieza a correr, la
-// siguiente para, y dejar el stick centrado (parar de moverse) también apaga. Va sobre la
-// pulsación ya mezclada y ANTES que el agacharse aparte, para que la pulsación sintética de
-// agacharse no entre en el interruptor.
-static int sprint_tgl;                 // AC_SPRINT_TOGGLE; live (cfg_version)
-static unsigned sprint_tgl_seen = ~0u;
-static int sprint_latch;               // el interruptor: 1 mientras dura la carrera en modo alternar
-static int sprint_prev;                // la pulsación del fotograma anterior, para cazar el flanco
+// ---- correr manteniendo en vez de alternando (AC_SPRINT_HOLD)
+// El juego corre ALTERNANDO: una pulsación del stick izquierdo en movimiento enciende la carrera
+// y la siguiente la apaga. Con el ajuste activo, correr dura solo lo que dure la pulsación: como
+// la carrera del juego se enciende y se apaga por pulsación, el port la traduce a dos pulsos —
+// uno al apretar en movimiento (enciende) y otro al soltar (apaga) — y entre ambos la pulsación
+// no llega. Quieto, la pulsación pasa tal cual: ahí es agacharse, no correr. Va sobre la pulsación
+// ya mezclada y ANTES que el agacharse aparte, para que la pulsación sintética de agacharse no
+// entre en esta traducción.
+static int sprint_hold;                // AC_SPRINT_HOLD; live (cfg_version)
+static unsigned sprint_hold_seen = ~0u;
+static int sprint_h_on;                // la carrera virtual está encendida (ya salió el pulso de encendido)
+static int sprint_h_prev;              // la pulsación del fotograma anterior, para cazar los flancos
 
-static int sprint_toggle_get(void) {
+static int sprint_hold_get(void) {
     unsigned ver = cfg_version();
-    if (ver == sprint_tgl_seen) return sprint_tgl;
-    sprint_tgl_seen = ver;
-    sprint_tgl = cfg_bool("AC_SPRINT_TOGGLE");
-    return sprint_tgl;
+    if (ver == sprint_hold_seen) return sprint_hold;
+    sprint_hold_seen = ver;
+    sprint_hold = cfg_bool("AC_SPRINT_HOLD");
+    return sprint_hold;
 }
 
-static void sprint_apply(uint64_t *b, const int32_t sl[2]) {
+static void sprint_hold_apply(uint64_t *b, const int32_t sl[2]) {
     int raw = (*b & (1ull << B_STICK_L)) != 0;
-    if (!sprint_toggle_get()) { sprint_latch = 0; sprint_prev = raw; return; }
-    if (raw && !sprint_prev) sprint_latch = !sprint_latch;   // cada pulsación cambia el interruptor
-    sprint_prev = raw;
-    if (!sl[0] && !sl[1]) sprint_latch = 0;                  // al parar de moverse, la carrera se apaga
-    if (sprint_latch) *b |= 1ull << B_STICK_L;
+    if (!sprint_hold_get()) { sprint_h_on = 0; sprint_h_prev = raw; return; }
+    if (!sl[0] && !sl[1]) {   // quieto: la pulsación es del juego (agacharse); la carrera se olvida
+        sprint_h_on = 0;
+        sprint_h_prev = raw;
+        return;
+    }
+    int out = 0;
+    if (raw && !sprint_h_prev) { out = 1; sprint_h_on = 1; }                  // al apretar: pulso que enciende
+    else if (!raw && sprint_h_prev && sprint_h_on) { out = 1; sprint_h_on = 0; }   // al soltar: pulso que apaga
+    sprint_h_prev = raw;
+    if (out) *b |= 1ull << B_STICK_L;
     else *b &= ~(1ull << B_STICK_L);
 }
 
@@ -868,7 +876,7 @@ static void poll_merged(int who, uint64_t *buttons, int32_t *lx, int32_t *ly, in
         if (kb && ikb_foreground()) kb_read(&b, sl, sr, &tilt);
         else if (kb) keys_seen_set(0, 0);
     }
-    sprint_apply(&b, sl);
+    sprint_hold_apply(&b, sl);
     crouch_apply(&b, sl);
     script_apply(who > 0, &b, sl, sr);
     if (who == (players > 1 ? 0 : -1)) rec_apply(b, sl, sr);

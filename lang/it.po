@@ -1160,12 +1160,12 @@ msgctxt "UI_MENU_CROUCH_SEPARATE_DESC"
 msgid "Crouching moves to its own button, the Crouch row among the buttons below, and the left stick click only sprints. The game crouches when the stick is clicked standing still and sprints when it is clicked moving; this takes the two apart. While the Crouch button is held the stick reads centred, so moving does not break the crouch."
 msgstr ""
 
-msgctxt "UI_MENU_SPRINT_TOGGLE"
-msgid "Toggle sprint"
+msgctxt "UI_MENU_SPRINT_HOLD"
+msgid "Hold to sprint"
 msgstr ""
 
-msgctxt "UI_MENU_SPRINT_TOGGLE_DESC"
-msgid "Sprinting becomes a switch instead of a hold: click the left stick once to start sprinting and click again to stop, and letting the stick return to centre stops too. Off, sprinting lasts while the click is held, as the game ships."
+msgctxt "UI_MENU_SPRINT_HOLD_DESC"
+msgid "The game sprints by toggling: one click of the left stick starts the sprint and the next click stops it. With this on, sprinting lasts only while the click is held: pressing it while moving starts the sprint and letting go stops it. Standing still, the click still crouches, as the game ships."
 msgstr ""
 
 msgctxt "UI_BINDS_HELP"
