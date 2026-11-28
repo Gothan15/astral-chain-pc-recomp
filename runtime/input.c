@@ -306,6 +306,35 @@ static void walk_get(void) {
     }
 }
 
+// ---- correr: mantener o alternar (AC_SPRINT_TOGGLE)
+// En el juego se corre manteniendo pulsado el stick izquierdo mientras se mueve. Con el ajuste
+// activo, la pulsación se convierte en un interruptor: una pulsación empieza a correr, la
+// siguiente para, y dejar el stick centrado (parar de moverse) también apaga. Va sobre la
+// pulsación ya mezclada y ANTES que el agacharse aparte, para que la pulsación sintética de
+// agacharse no entre en el interruptor.
+static int sprint_tgl;                 // AC_SPRINT_TOGGLE; live (cfg_version)
+static unsigned sprint_tgl_seen = ~0u;
+static int sprint_latch;               // el interruptor: 1 mientras dura la carrera en modo alternar
+static int sprint_prev;                // la pulsación del fotograma anterior, para cazar el flanco
+
+static int sprint_toggle_get(void) {
+    unsigned ver = cfg_version();
+    if (ver == sprint_tgl_seen) return sprint_tgl;
+    sprint_tgl_seen = ver;
+    sprint_tgl = cfg_bool("AC_SPRINT_TOGGLE");
+    return sprint_tgl;
+}
+
+static void sprint_apply(uint64_t *b, const int32_t sl[2]) {
+    int raw = (*b & (1ull << B_STICK_L)) != 0;
+    if (!sprint_toggle_get()) { sprint_latch = 0; sprint_prev = raw; return; }
+    if (raw && !sprint_prev) sprint_latch = !sprint_latch;   // cada pulsación cambia el interruptor
+    sprint_prev = raw;
+    if (!sl[0] && !sl[1]) sprint_latch = 0;                  // al parar de moverse, la carrera se apaga
+    if (sprint_latch) *b |= 1ull << B_STICK_L;
+    else *b &= ~(1ull << B_STICK_L);
+}
+
 // ---- agacharse con botón aparte (AC_CROUCH_SEPARATE, la acción B_CROUCH de input_map.h)
 // En el juego, la pulsación del stick izquierdo agacha si el personaje está quieto y hace correr
 // si se mueve: las dos cosas cuelgan del mismo botón. Con el ajuste activo, agacharse pasa a su
@@ -839,6 +868,7 @@ static void poll_merged(int who, uint64_t *buttons, int32_t *lx, int32_t *ly, in
         if (kb && ikb_foreground()) kb_read(&b, sl, sr, &tilt);
         else if (kb) keys_seen_set(0, 0);
     }
+    sprint_apply(&b, sl);
     crouch_apply(&b, sl);
     script_apply(who > 0, &b, sl, sr);
     if (who == (players > 1 ? 0 : -1)) rec_apply(b, sl, sr);
