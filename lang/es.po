@@ -1149,6 +1149,14 @@ msgctxt "UI_MENU_WALK_SCALE_DESC"
 msgid "The tilt the keyboard's sticks get while the walk key is held. Half is a walk, the full tilt a run."
 msgstr "La inclinación que reciben los sticks del teclado mientras se mantiene la tecla de caminar. La mitad es caminar, la inclinación completa es correr."
 
+msgctxt "UI_MENU_CROUCH_SEPARATE"
+msgid "Separate crouch button"
+msgstr "Agacharse con botón aparte"
+
+msgctxt "UI_MENU_CROUCH_SEPARATE_DESC"
+msgid "Crouching moves to its own button, the Crouch row among the buttons below, and the left stick click only sprints. The game crouches when the stick is clicked standing still and sprints when it is clicked moving; this takes the two apart. While the Crouch button is held the stick reads centred, so moving does not break the crouch."
+msgstr "Agacharse pasa a su propio botón, la fila «Agacharse» entre los botones de abajo, y la pulsación del stick izquierdo solo sirve para correr. El juego agacha cuando se pulsa el stick estando quieto y corre cuando se pulsa en movimiento; esto separa las dos cosas. Mientras mantienes el botón de agacharse, el stick se lee centrado, así que moverte no rompe la postura."
+
 msgctxt "UI_BINDS_HELP"
 msgid "Select a cell and press A or Enter, then the key, mouse button or controller button. Delete or X clears a cell. A key in use moves here; a controller button swaps with the one it replaces."
 msgstr "Selecciona una celda y pulsa A o Intro, luego la tecla, el botón de ratón o el botón de mando. Supr o X limpia una celda. Una tecla en uso se mueve aquí; un botón de mando se intercambia con el que sustituye."
@@ -1301,6 +1309,10 @@ msgctxt "UI_BIND_RSTICK_DOWN"
 msgid "Camera down"
 msgstr "Cámara abajo"
 
+msgctxt "UI_BIND_CROUCH"
+msgid "Crouch"
+msgstr "Agacharse"
+
 msgctxt "UI_BIND_DESC_A"
 msgid "Interact, pick up, talk."
 msgstr "Interactuar, recoger, hablar."
@@ -1360,6 +1372,10 @@ msgstr "Mueve al personaje como el stick izquierdo. El stick izquierdo del mando
 msgctxt "UI_BIND_DESC_CAMERA"
 msgid "Turns the camera like the right stick. The mouse and the controller's right stick always work too."
 msgstr "Gira la cámara como el stick derecho. El ratón y el stick derecho del mando también funcionan siempre."
+
+msgctxt "UI_BIND_DESC_CROUCH"
+msgid "Crouch while held, with Separate crouch button on: the port clicks the left stick and holds it centred for you, which is how the game crouches. Not a game button of its own."
+msgstr "Te agachas mientras lo mantienes, con «Agacharse con botón aparte» activado: el port pulsa el stick izquierdo y lo mantiene centrado por ti, que es como se agacha el juego. No es un botón propio del juego."
 
 msgctxt "UI_KEY_SPACE"
 msgid "Space"

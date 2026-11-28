@@ -459,6 +459,17 @@ int probe_cfg(void) {
               input_map_pad_buttons((uint8_t[PAD_COUNT]){[PAD_SOUTH] = 1}, PAD_LAYOUT_NINTENDO) == 1ull << B_B,
           "bind: pad:default keeps each layout's own button");
     input_map_reset();
+    CHECK(input_map_bind("CROUCH", "key:rctrl, pad:lpaddle1") == 1, "bind: crouch takes keys and pad buttons alike");
+    memset(dn, 0, sizeof dn);
+    dn[KEY_RCTRL] = 1;
+    CHECK(input_map_buttons(dn) == 1ull << B_CROUCH, "bind: the crouch key presses the host crouch action");
+    CHECK(input_map_pad_buttons((uint8_t[PAD_COUNT]){[PAD_LPADDLE1] = 1}, PAD_LAYOUT_NINTENDO) == 1ull << B_CROUCH,
+          "bind: a back paddle can crouch");
+    input_map_reset();
+    memset(dn, 0, sizeof dn);
+    dn[KEY_LCTRL] = 1;
+    CHECK(input_map_buttons(dn) == 1ull << B_CROUCH, "bind: Left Ctrl crouches by default");
+    input_map_reset();
     InputMap mp = input_map;
     char line[256];
     input_map_line(&mp, B_ZR, line, sizeof line);

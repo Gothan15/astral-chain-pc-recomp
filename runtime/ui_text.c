@@ -358,6 +358,12 @@ static const char *const text_en[UI_TEXT_COUNT] = {
     [UI_MENU_WALK_SCALE] = "Walk scale",
     [UI_MENU_WALK_SCALE_DESC] = "The tilt the keyboard's sticks get while the walk key is held. Half is a walk, the "
                                 "full tilt a run.",
+    [UI_MENU_CROUCH_SEPARATE] = "Separate crouch button",
+    [UI_MENU_CROUCH_SEPARATE_DESC] = "Crouching moves to its own button, the Crouch row among the buttons below, and "
+                                     "the left stick click only sprints. The game crouches when the stick is clicked "
+                                     "standing still and sprints when it is clicked moving; this takes the two apart. "
+                                     "While the Crouch button is held the stick reads centred, so moving does not "
+                                     "break the crouch.",
     [UI_MENU_STICK_SENS] = "Stick camera speed",
     [UI_MENU_STICK_SENS_DESC] = "Multiplies the game's own right-stick camera speed, top speed included, at each of the "
                                 "game's five camera sensitivities. The mouse keeps its own setting.",
@@ -381,6 +387,7 @@ static const char *const text_en[UI_TEXT_COUNT] = {
     [UI_BIND_LSTICK_DOWN] = "Move back",
     [UI_BIND_RSTICK_LEFT] = "Camera left", [UI_BIND_RSTICK_UP] = "Camera up", [UI_BIND_RSTICK_RIGHT] = "Camera right",
     [UI_BIND_RSTICK_DOWN] = "Camera down",
+    [UI_BIND_CROUCH] = "Crouch",
     [UI_BIND_DESC_A] = "Interact, pick up, talk.", [UI_BIND_DESC_B] = "Dodge, cancel, go back.",
     [UI_BIND_DESC_X] = "Use the equipped item.", [UI_BIND_DESC_Y] = "Switch the Legion.", [UI_BIND_DESC_LCLICK] = "Sprint.",
     [UI_BIND_DESC_RCLICK] = "Re-centre the camera.", [UI_BIND_DESC_L] = "Legion action.",
@@ -390,6 +397,8 @@ static const char *const text_en[UI_TEXT_COUNT] = {
     [UI_BIND_DESC_MOVE] = "Moves the character like the left stick. The controller's left stick always works too.",
     [UI_BIND_DESC_CAMERA] = "Turns the camera like the right stick. The mouse and the controller's right stick always "
                             "work too.",
+    [UI_BIND_DESC_CROUCH] = "Crouch while held, with Separate crouch button on: the port clicks the left stick and "
+                            "holds it centred for you, which is how the game crouches. Not a game button of its own.",
     [UI_KEY_SPACE] = "Space", [UI_KEY_TAB] = "Tab", [UI_KEY_LSHIFT] = "Left Shift", [UI_KEY_LCTRL] = "Left Ctrl",
     [UI_KEY_UP] = "Up arrow", [UI_KEY_DOWN] = "Down arrow", [UI_KEY_LEFT] = "Left arrow",
     [UI_KEY_RIGHT] = "Right arrow",
