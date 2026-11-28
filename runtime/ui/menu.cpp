@@ -1240,6 +1240,7 @@ static void tab_controls(float scale) {
     opt_choice_list("AC_MOUSE_CAMERA", UI_MENU_MOUSE_CAMERA, mouse_cam, mouse_cam_names, 2, UI_MENU_MOUSE_CAMERA_DESC);
     row_walk_key();
     opt_slider("AC_WALK_SCALE", UI_MENU_WALK_SCALE, 0.2f, 0.9f, UI_MENU_WALK_SCALE_DESC, 0.01f, "%.2f");
+    opt_toggle("AC_CROUCH_SEPARATE", UI_MENU_CROUCH_SEPARATE, UI_MENU_CROUCH_SEPARATE_DESC);
     binds_rows(scale);
     opt_end();
     binds_after_page();

@@ -24,6 +24,7 @@
     {KEY_F, B_SR_UP}, {KEY_T, B_SR_LEFT}, {KEY_G, B_SR_DOWN}, {KEY_H, B_SR_RIGHT},                  /* camera: F/T/G/H */ \
     {KEY_J, B_A}, {KEY_K, B_B}, {KEY_SPACE, B_B}, {KEY_I, B_X}, {KEY_U, B_Y}, \
     {KEY_LSHIFT, B_STICK_L}, {KEY_1, B_STICK_L}, {KEY_MOUSE_M, B_STICK_R}, {KEY_2, B_STICK_R}, \
+    {KEY_LCTRL, B_CROUCH},                                                                                  /* agacharse (acción del anfitrión) */ \
     {KEY_Q, B_L}, {KEY_MOUSE_X1, B_L}, {KEY_E, B_R}, {KEY_MOUSE_X2, B_R}, \
     {KEY_MOUSE_R, B_ZL}, {KEY_Z, B_ZL}, {KEY_MOUSE_L, B_ZR}, {KEY_C, B_ZR}, \
     {KEY_ENTER, B_PLUS}, {KEY_TAB, B_PLUS}, {KEY_BACKSPACE, B_MINUS}, {KEY_ESC, B_MINUS}, \
@@ -42,7 +43,7 @@
 // PlayStation: A and B as labelled (south cross A, east circle B), X and Y by position (west square Y, north
 // triangle X), to match the button mod's glyphs.
 #define PLAYSTATION_PADS DEFAULT_PADS(B_A, B_B, B_Y, B_X)
-enum { DEFAULT_KEY_COUNT = 35, DEFAULT_PAD_COUNT = 16 };
+enum { DEFAULT_KEY_COUNT = 36, DEFAULT_PAD_COUNT = 16 };
 _Static_assert(sizeof (Binding[]){DEFAULT_KEYS} / sizeof (Binding) == DEFAULT_KEY_COUNT, "DEFAULT_KEY_COUNT");
 
 static const InputMap defaults = {{DEFAULT_KEYS}, DEFAULT_KEY_COUNT, {{NINTENDO_PADS}, {XBOX_PADS}, {PLAYSTATION_PADS}},
@@ -52,7 +53,8 @@ InputMap input_map = {{DEFAULT_KEYS}, DEFAULT_KEY_COUNT, {{NINTENDO_PADS}, {XBOX
 
 static const char *const action_names[ACTION_COUNT] = {
     "A", "B", "X", "Y", "LCLICK", "RCLICK", "L", "R", "ZL", "ZR", "PLUS", "MINUS", "LEFT", "UP", "RIGHT", "DOWN",
-    "LSTICK_LEFT", "LSTICK_UP", "LSTICK_RIGHT", "LSTICK_DOWN", "RSTICK_LEFT", "RSTICK_UP", "RSTICK_RIGHT", "RSTICK_DOWN"};
+    "LSTICK_LEFT", "LSTICK_UP", "LSTICK_RIGHT", "LSTICK_DOWN", "RSTICK_LEFT", "RSTICK_UP", "RSTICK_RIGHT", "RSTICK_DOWN",
+    "CROUCH"};
 static const char *const pad_names[PAD_COUNT] = {
     NULL, "south", "east", "west", "north", "lstick", "rstick", "l", "r", "start", "back",
     "dpad_left", "dpad_up", "dpad_right", "dpad_down", "zl", "zr", "lpaddle1", "rpaddle1", "lpaddle2", "rpaddle2"};
@@ -142,7 +144,7 @@ int input_map_bind(const char *button, const char *list) {
         tok = trim(tok);
         if (!strcasecmp(tok, "none")) { none = 1; continue; }
         int ok = 0;
-        if (!strncasecmp(tok, "pad:", 4) && action < B_SL_LEFT) {
+        if (!strncasecmp(tok, "pad:", 4) && (action < B_SL_LEFT || action == B_CROUCH)) {
             const char *name = trim(tok + 4);
             int p = pad_id(name);
             if (!strcasecmp(name, "default")) pad_def = ok = 1;
@@ -222,6 +224,11 @@ static int pads_at_defaults(const InputMap *m, int layout) {
         int np = input_map_pads_of(m, a, layout, p, INPUT_PAD_BINDING_MAX);
         if (!same_set(p, np, dp, input_map_pads_of(&defaults, a, layout, dp, INPUT_PAD_BINDING_MAX))) return 0;
     }
+    {   // la acción de agacharse también cuenta: sus botones de mando son los únicos suyos
+        uint8_t p[INPUT_PAD_BINDING_MAX], dp[INPUT_PAD_BINDING_MAX];
+        int np = input_map_pads_of(m, B_CROUCH, layout, p, INPUT_PAD_BINDING_MAX);
+        if (!same_set(p, np, dp, input_map_pads_of(&defaults, B_CROUCH, layout, dp, INPUT_PAD_BINDING_MAX))) return 0;
+    }
     return 1;
 }
 
@@ -284,7 +291,7 @@ void input_map_line(const InputMap *m, int action, char *out, size_t n) {
     if (key_def) PUT("key:default");
     else
         for (int i = 0; i < nk; i++) PUT("%skey:%s", len ? ", " : "", key_names[k[i]]);
-    if (pad_def && action < B_SL_LEFT) PUT("%spad:default", len ? ", " : "");
+    if (pad_def && (action < B_SL_LEFT || action == B_CROUCH)) PUT("%spad:default", len ? ", " : "");
     else if (!pad_def) {
         uint8_t p[INPUT_PAD_BINDING_MAX];
         int np = input_map_pads_of(m, action, PAD_LAYOUT_NINTENDO, p, INPUT_PAD_BINDING_MAX);
@@ -347,10 +354,13 @@ uint64_t input_map_pad_buttons(const uint8_t down[PAD_COUNT], int layout) {
     return b;
 }
 
+// Los botones que las teclas pulsan; la acción de agacharse (B_CROUCH) también sale por aquí, en
+// su bit: es del anfitrión y la consume input.c, no el juego.
 uint64_t input_map_buttons(const uint8_t down[KEY_COUNT]) {
     uint64_t b = 0;
     for (int i = 0; i < input_map.nkeys; i++)
-        if (input_map.keys[i].action < B_SL_LEFT && down[input_map.keys[i].key]) b |= 1ull << input_map.keys[i].action;
+        if ((input_map.keys[i].action < B_SL_LEFT || input_map.keys[i].action == B_CROUCH) && down[input_map.keys[i].key])
+            b |= 1ull << input_map.keys[i].action;
     return b;
 }
 

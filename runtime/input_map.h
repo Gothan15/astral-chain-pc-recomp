@@ -11,7 +11,12 @@
 enum {
     B_A = 0, B_B, B_X, B_Y, B_STICK_L, B_STICK_R, B_L, B_R, B_ZL, B_ZR, B_PLUS, B_MINUS, B_LEFT, B_UP, B_RIGHT, B_DOWN,
     B_SL_LEFT = 16, B_SL_UP, B_SL_RIGHT, B_SL_DOWN, B_SR_LEFT, B_SR_UP, B_SR_RIGHT, B_SR_DOWN,
-    ACTION_COUNT = 24
+    // B_CROUCH no es un botón de Switch: es una acción solo del anfitrión (agacharse con botón
+    // aparte, AC_CROUCH_SEPARATE). input_map_buttons / input_map_pad_buttons la devuelven en el
+    // bit 24 y poll_merged (input.c) la consume: la convierte en la pulsación del stick izquierdo
+    // con el stick centrado, y el bit nunca llega al juego.
+    B_CROUCH,
+    ACTION_COUNT = 25
 };
 
 // Keys and mouse buttons. F1, F10 and F11 belong to the menu and the window, F8 to the flight recorder: no ids.

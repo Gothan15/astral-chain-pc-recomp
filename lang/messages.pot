@@ -1150,6 +1150,14 @@ msgctxt "UI_MENU_WALK_SCALE_DESC"
 msgid "The tilt the keyboard's sticks get while the walk key is held. Half is a walk, the full tilt a run."
 msgstr ""
 
+msgctxt "UI_MENU_CROUCH_SEPARATE"
+msgid "Separate crouch button"
+msgstr ""
+
+msgctxt "UI_MENU_CROUCH_SEPARATE_DESC"
+msgid "Crouching moves to its own button, the Crouch row among the buttons below, and the left stick click only sprints. The game crouches when the stick is clicked standing still and sprints when it is clicked moving; this takes the two apart. While the Crouch button is held the stick reads centred, so moving does not break the crouch."
+msgstr ""
+
 msgctxt "UI_BINDS_HELP"
 msgid "Select a cell and press A or Enter, then the key, mouse button or controller button. Delete or X clears a cell. A key in use moves here; a controller button swaps with the one it replaces."
 msgstr ""
@@ -1302,6 +1310,10 @@ msgctxt "UI_BIND_RSTICK_DOWN"
 msgid "Camera down"
 msgstr ""
 
+msgctxt "UI_BIND_CROUCH"
+msgid "Crouch"
+msgstr ""
+
 msgctxt "UI_BIND_DESC_A"
 msgid "Interact, pick up, talk."
 msgstr ""
@@ -1360,6 +1372,10 @@ msgstr ""
 
 msgctxt "UI_BIND_DESC_CAMERA"
 msgid "Turns the camera like the right stick. The mouse and the controller's right stick always work too."
+msgstr ""
+
+msgctxt "UI_BIND_DESC_CROUCH"
+msgid "Crouch while held, with Separate crouch button on: the port clicks the left stick and holds it centred for you, which is how the game crouches. Not a game button of its own."
 msgstr ""
 
 msgctxt "UI_KEY_SPACE"

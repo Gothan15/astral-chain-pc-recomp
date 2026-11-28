@@ -306,6 +306,39 @@ static void walk_get(void) {
     }
 }
 
+// ---- agacharse con botón aparte (AC_CROUCH_SEPARATE, la acción B_CROUCH de input_map.h)
+// En el juego, la pulsación del stick izquierdo agacha si el personaje está quieto y hace correr
+// si se mueve: las dos cosas cuelgan del mismo botón. Con el ajuste activo, agacharse pasa a su
+// propio botón (la fila «Agacharse» de la pestaña de controles): mientras se mantiene, el informe
+// lleva la pulsación del stick con el stick centrado, que es justo lo que el juego entiende por
+// agacharse; y la pulsación normal, con el stick quieto, ya no llega, así que el botón de correr
+// deja de agachar. El bit de la acción es solo del anfitrión: nunca sale al juego.
+static int crouch_sep;                 // AC_CROUCH_SEPARATE; live (cfg_version)
+static unsigned crouch_sep_seen = ~0u;
+
+static int crouch_separate_get(void) {
+    unsigned ver = cfg_version();
+    if (ver == crouch_sep_seen) return crouch_sep;
+    crouch_sep_seen = ver;
+    crouch_sep = cfg_bool("AC_CROUCH_SEPARATE");
+    return crouch_sep;
+}
+
+// Tras mezclar las fuentes y antes de guiones y grabaciones: consume el bit de agacharse de *b y
+// aplica el reparto sobre los botones y el stick izquierdo ya mezclados (sl).
+static void crouch_apply(uint64_t *b, int32_t sl[2]) {
+    int held = (*b & (1ull << B_CROUCH)) != 0;
+    *b &= ~(1ull << B_CROUCH);
+    if (!crouch_separate_get()) return;
+    if (held) {
+        *b |= 1ull << B_STICK_L;
+        sl[0] = 0;
+        sl[1] = 0;
+    } else if (!sl[0] && !sl[1]) {
+        *b &= ~(1ull << B_STICK_L);
+    }
+}
+
 // The mouse camera as a right-stick sample, held for the whole presented frame. Under `lock`. The sample is divided by
 // the camera speed factor the game runs with (camera_speed.c, cam_speed_applied), which multiplies every right-stick
 // turn rate, so AC_MOUSE_SENS alone sets the mouse's speed; below 1 the sample stays within the stick's range, so the
@@ -806,6 +839,7 @@ static void poll_merged(int who, uint64_t *buttons, int32_t *lx, int32_t *ly, in
         if (kb && ikb_foreground()) kb_read(&b, sl, sr, &tilt);
         else if (kb) keys_seen_set(0, 0);
     }
+    crouch_apply(&b, sl);
     script_apply(who > 0, &b, sl, sr);
     if (who == (players > 1 ? 0 : -1)) rec_apply(b, sl, sr);
     uint64_t raw = b;
