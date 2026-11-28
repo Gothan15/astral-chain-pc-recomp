@@ -1,5 +1,5 @@
-# The game's name-entry keyboard in this game language (a keyboard catalog: the menu stays in its own
-# language). Add the other ids from lang/messages.pot to translate the menu as well.
+# Catálogo en español: los 567 textos del menú y el panel, así que el menú lo ofrece
+# como idioma (un catálogo solo con los textos del teclado en pantalla no se ofrece).
 msgid ""
 msgstr ""
 "Project-Id-Version: astral-chain-pc-recomp\n"
@@ -32,3 +32,2247 @@ msgstr "Cancelar"
 msgctxt "UI_SWKBD_PAD_HINT"
 msgid "Controller: A = OK, B = Cancel"
 msgstr "Mando: A = Aceptar, B = Cancelar"
+
+msgctxt "UI_MENU_TITLE"
+msgid "Settings"
+msgstr "Ajustes"
+
+msgctxt "UI_MENU_TAB_SCREEN"
+msgid "Screen"
+msgstr "Pantalla"
+
+msgctxt "UI_MENU_TAB_GAME"
+msgid "Game"
+msgstr "Juego"
+
+msgctxt "UI_MENU_TAB_MODS"
+msgid "Mods"
+msgstr "Mods"
+
+msgctxt "UI_MENU_TAB_SOUND"
+msgid "Sound"
+msgstr "Sonido"
+
+msgctxt "UI_MENU_TAB_CONTROLS"
+msgid "Controls"
+msgstr "Controles"
+
+msgctxt "UI_MENU_TAB_MENU"
+msgid "Menu"
+msgstr "Menú"
+
+msgctxt "UI_MENU_TAB_ADVANCED"
+msgid "Advanced"
+msgstr "Avanzado"
+
+msgctxt "UI_MENU_CONTINUE"
+msgid "Continue"
+msgstr "Continuar"
+
+msgctxt "UI_MENU_QUIT"
+msgid "Quit game"
+msgstr "Salir del juego"
+
+msgctxt "UI_MENU_ON"
+msgid "On"
+msgstr "Activado"
+
+msgctxt "UI_MENU_OFF"
+msgid "Off"
+msgstr "Desactivado"
+
+msgctxt "UI_MENU_AUTO"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt "UI_MENU_DEFAULT_MARK"
+msgid "default"
+msgstr "predeterminado"
+
+msgctxt "UI_MENU_AFTER_RESTART"
+msgid "after restart"
+msgstr "tras reiniciar"
+
+msgctxt "UI_MENU_SET_BY_ENV"
+msgid "set by environment variable"
+msgstr "definido por variable de entorno"
+
+msgctxt "UI_MENU_SAVE_FAILED"
+msgid "could not save settings"
+msgstr "no se pudieron guardar los ajustes"
+
+msgctxt "UI_MENU_VERSION"
+msgid "Astral Chain Recomp %s, game %s"
+msgstr "Astral Chain Recomp %s, juego %s"
+
+msgctxt "UI_MENU_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+msgctxt "UI_MENU_FULLSCREEN_DESC"
+msgid "Fills the screen with the game; F11 toggles it."
+msgstr "Llena la pantalla con el juego; F11 lo activa y desactiva."
+
+msgctxt "UI_MENU_WINDOW_SIZE"
+msgid "Window size"
+msgstr "Tamaño de ventana"
+
+msgctxt "UI_MENU_WINDOW_SIZE_DESC"
+msgid "Size of the game window when not fullscreen."
+msgstr "Tamaño de la ventana del juego cuando no está en pantalla completa."
+
+msgctxt "UI_MENU_WINDOW_SIZE_CUSTOM"
+msgid "Custom"
+msgstr "Personalizado"
+
+msgctxt "UI_MENU_PRESENT"
+msgid "Presentation"
+msgstr "Presentación"
+
+msgctxt "UI_MENU_PRESENT_DESC"
+msgid "How finished frames reach the screen."
+msgstr "Cómo llegan los fotogramas terminados a la pantalla."
+
+msgctxt "UI_MENU_PRESENT_MAILBOX"
+msgid "Mailbox"
+msgstr "Mailbox"
+
+msgctxt "UI_MENU_PRESENT_VSYNC"
+msgid "VSync"
+msgstr "VSync"
+
+msgctxt "UI_MENU_PRESENT_IMMEDIATE"
+msgid "Immediate"
+msgstr "Inmediato"
+
+msgctxt "UI_MENU_PRESENT_IN_USE"
+msgid "in use: %s"
+msgstr "en uso: %s"
+
+msgctxt "UI_MENU_LOW_LATENCY"
+msgid "Low latency"
+msgstr "Baja latencia"
+
+msgctxt "UI_MENU_LOW_LATENCY_DESC"
+msgid "Starts each frame as late as it can still be shown on time, so the picture answers the controls sooner. Uses NVIDIA Reflex or AMD Anti-Lag 2 when the driver offers them, the port's own timing otherwise. Boost: with Reflex the GPU also keeps its clocks up; otherwise shorter waits, with a dropped frame now and then."
+msgstr "Empieza cada fotograma lo más tarde que puede y aun así llegar a tiempo a la pantalla, así la imagen responde antes a los controles. Usa NVIDIA Reflex o AMD Anti-Lag 2 cuando el controlador los ofrece; si no, la temporización propia del port. Boost: con Reflex la GPU además mantiene sus frecuencias altas; si no, esperas más cortas, con un fotograma perdido de vez en cuando."
+
+msgctxt "UI_MENU_LOW_LATENCY_OFF"
+msgid "Off"
+msgstr "Desactivado"
+
+msgctxt "UI_MENU_LOW_LATENCY_ON"
+msgid "On"
+msgstr "Activado"
+
+msgctxt "UI_MENU_LOW_LATENCY_BOOST"
+msgid "Boost"
+msgstr "Boost"
+
+msgctxt "UI_MENU_LOW_LATENCY_BUILTIN"
+msgid "built-in timing"
+msgstr "temporización integrada"
+
+msgctxt "UI_MENU_GPU"
+msgid "Graphics card"
+msgstr "Tarjeta gráfica"
+
+msgctxt "UI_MENU_GPU_DESC"
+msgid "The Vulkan device that draws the game."
+msgstr "El dispositivo Vulkan que dibuja el juego."
+
+msgctxt "UI_MENU_GPU_AUTO"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt "UI_MENU_PERF_OVERLAY"
+msgid "Performance overlay"
+msgstr "Panel de rendimiento"
+
+msgctxt "UI_MENU_PERF_OVERLAY_DESC"
+msgid "Frame rate in the top right corner. Full adds frame times with a graph, CPU, GPU and memory load, temperatures and the render thread's waits. F10 cycles the modes."
+msgstr "Fotogramas por segundo en la esquina superior derecha. Completo añade los tiempos de fotograma con un gráfico, la carga de CPU, GPU y memoria, las temperaturas y las esperas del hilo de renderizado. F10 cambia entre modos."
+
+msgctxt "UI_MENU_PERF_OFF"
+msgid "Off"
+msgstr "Desactivado"
+
+msgctxt "UI_MENU_PERF_FPS"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "UI_MENU_PERF_FULL"
+msgid "Full"
+msgstr "Completo"
+
+msgctxt "UI_PERF_LINE_FPS"
+msgid "%.0f fps"
+msgstr "%.0f fps"
+
+msgctxt "UI_PERF_LINE_FPS_FG"
+msgid "%.0f fps (%.0f x%d FG)"
+msgstr "%.0f fps (%.0f x%d FG)"
+
+msgctxt "UI_MENU_GRAPHICS"
+msgid "Picture"
+msgstr "Imagen"
+
+msgctxt "UI_MENU_OUTPUT_RES"
+msgid "Game resolution"
+msgstr "Resolución del juego"
+
+msgctxt "UI_MENU_OUTPUT_RES_DESC"
+msgid "The size the game draws its picture and interface in. 1280 x 720 is the lightest, for weaker GPUs. Above 1920 x 1080 the game needs more memory (about 240 MB more at 2560 x 1440, 790 MB at 3840 x 2160) and GPU time. Takes effect after a restart. Automatic takes the screen's size: up to 1920 x 1080, and up to 3840 x 2160 while an upscaler runs."
+msgstr "El tamaño al que el juego dibuja su imagen y su interfaz. 1280 x 720 es lo más ligero, para GPU débiles. Por encima de 1920 x 1080 el juego necesita más memoria (unos 240 MB más a 2560 x 1440, 790 MB a 3840 x 2160) y tiempo de GPU. Surte efecto tras reiniciar. Automático toma el tamaño de la pantalla: hasta 1920 x 1080, y hasta 3840 x 2160 mientras un escalador esté activo."
+
+msgctxt "UI_MENU_UPSCALER"
+msgid "Scaling to the window"
+msgstr "Escalado a la ventana"
+
+msgctxt "UI_MENU_UPSCALER_DESC"
+msgid "How the picture is scaled to the window. FSR keeps edges and detail sharper than bilinear, and sharpens the picture even when it already fits the window."
+msgstr "Cómo se escala la imagen a la ventana. FSR mantiene los bordes y el detalle más nítidos que el bilineal, y enfoca la imagen incluso cuando ya encaja en la ventana."
+
+msgctxt "UI_MENU_UPSCALER_FSR"
+msgid "AMD FSR 1"
+msgstr "AMD FSR 1"
+
+msgctxt "UI_MENU_UPSCALER_BILINEAR"
+msgid "Bilinear"
+msgstr "Bilineal"
+
+msgctxt "UI_MENU_ASPECT"
+msgid "Picture shape"
+msgstr "Forma de la imagen"
+
+msgctxt "UI_MENU_ASPECT_DESC"
+msgid "On a screen that is not 16:9 (21:9, 32:9, 16:10 like the Steam Deck). Fill the screen widens the camera to the screen's shape: more of the world shows at the sides (above and below on a taller screen), while menus and movies keep 16:9. 16:9 (original) keeps the game's own view, with black bars. On a 16:9 screen the two are the same."
+msgstr "En una pantalla que no es 16:9 (21:9, 32:9, 16:10 como la Steam Deck). Llenar la pantalla ensancha la cámara a la forma de la pantalla: se ve más mundo por los lados (por arriba y por abajo en una pantalla más alta), mientras los menús y las cinemáticas mantienen 16:9. 16:9 (original) mantiene la vista propia del juego, con franjas negras. En una pantalla 16:9 las dos son lo mismo."
+
+msgctxt "UI_MENU_ASPECT_FIT"
+msgid "16:9 (original)"
+msgstr "16:9 (original)"
+
+msgctxt "UI_MENU_ASPECT_WIDE"
+msgid "Fill the screen"
+msgstr "Llenar la pantalla"
+
+msgctxt "UI_MENU_FOV"
+msgid "Field of view"
+msgstr "Campo de visión"
+
+msgctxt "UI_MENU_FOV_DESC"
+msgid "How much of the world the camera shows, in percent of the game's own (50 degrees vertically in play). Cutscenes keep the game's own framing."
+msgstr "Cuánto mundo muestra la cámara, en porcentaje del propio del juego (50 grados en vertical durante el juego). Las cinemáticas mantienen el encuadre propio del juego."
+
+msgctxt "UI_MENU_DRAW_DISTANCE"
+msgid "Draw distance"
+msgstr "Distancia de dibujado"
+
+msgctxt "UI_MENU_DRAW_DISTANCE_DESC"
+msgid "How far away objects keep their detailed model and small objects stay visible, in percent of the game's own. Higher shows less pop-in and draws more. Takes effect on what the game loads after the change, at the next loading screen."
+msgstr "A qué distancia los objetos mantienen su modelo detallado y los objetos pequeños siguen visibles, en porcentaje del propio del juego. Más alto muestra menos aparición súbita y dibuja más. Surte efecto en lo que el juego cargue tras el cambio, en la siguiente pantalla de carga."
+
+msgctxt "UI_MENU_ANISO"
+msgid "Texture filtering"
+msgstr "Filtrado de texturas"
+
+msgctxt "UI_MENU_ANISO_DESC"
+msgid "Anisotropic filtering of surface textures: ground, roads and walls seen at a shallow angle stay sharp into the distance instead of blurring. Game: the level the game asks for, as on the Switch. Auto: 16x with 3D render scale 1440p, twice the game's level at 2160p, the game's level otherwise."
+msgstr "Filtrado anisotrópico de las texturas de superficie: el suelo, las carreteras y las paredes vistos en ángulo rasante se mantienen nítidos a lo lejos en vez de emborronarse. Juego: el nivel que pide el juego, como en la Switch. Auto: 16x con escala de renderizado 3D a 1440p, el doble del nivel del juego a 2160p, el nivel del juego en lo demás."
+
+msgctxt "UI_MENU_ANISO_GAME"
+msgid "Game"
+msgstr "Juego"
+
+msgctxt "UI_MENU_ANISO_AUTO"
+msgid "Auto"
+msgstr "Auto"
+
+msgctxt "UI_MENU_SHARPNESS"
+msgid "FSR sharpness"
+msgstr "Nitidez FSR"
+
+msgctxt "UI_MENU_SHARPNESS_DESC"
+msgid "Sharpening after FSR scaling; 0 turns it off."
+msgstr "Enfoque tras el escalado FSR; 0 lo desactiva."
+
+msgctxt "UI_MENU_COLOR"
+msgid "Colour"
+msgstr "Color"
+
+msgctxt "UI_MENU_COLOR_PRESET"
+msgid "Colour profile"
+msgstr "Perfil de color"
+
+msgctxt "UI_MENU_COLOR_PRESET_DESC"
+msgid "Sets the four values below. Vivid: more contrast and saturation, shadows opened a little (made for OLED screens). Clarity: a little more contrast, saturation and brightness. Moving a value makes the profile Custom. The HUD changes with the picture; this menu does not."
+msgstr "Define los cuatro valores de abajo. Vivo: más contraste y saturación, sombras un poco abiertas (pensado para pantallas OLED). Claridad: un poco más de contraste, saturación y brillo. Mover un valor convierte el perfil en Personalizado. El HUD cambia con la imagen; este menú no."
+
+msgctxt "UI_MENU_COLOR_DEFAULT"
+msgid "Game's own"
+msgstr "El del juego"
+
+msgctxt "UI_MENU_COLOR_VIVID"
+msgid "Vivid (OLED)"
+msgstr "Vivo (OLED)"
+
+msgctxt "UI_MENU_COLOR_CLARITY"
+msgid "Clarity"
+msgstr "Claridad"
+
+msgctxt "UI_MENU_COLOR_CUSTOM"
+msgid "Custom"
+msgstr "Personalizado"
+
+msgctxt "UI_MENU_COLOR_BRIGHTNESS"
+msgid "Brightness"
+msgstr "Brillo"
+
+msgctxt "UI_MENU_COLOR_BRIGHTNESS_DESC"
+msgid "Added to every colour; 0 leaves it."
+msgstr "Se suma a cada color; 0 lo deja igual."
+
+msgctxt "UI_MENU_COLOR_CONTRAST"
+msgid "Contrast"
+msgstr "Contraste"
+
+msgctxt "UI_MENU_COLOR_CONTRAST_DESC"
+msgid "Spreads colours away from mid-grey (above 100 %) or towards it; 100 % leaves them."
+msgstr "Aleja los colores del gris medio (por encima del 100 %) o los acerca a él; el 100 % los deja igual."
+
+msgctxt "UI_MENU_COLOR_SATURATION"
+msgid "Saturation"
+msgstr "Saturación"
+
+msgctxt "UI_MENU_COLOR_SATURATION_DESC"
+msgid "Colour strength against grey; 100 % leaves it."
+msgstr "Fuerza del color frente al gris; el 100 % lo deja igual."
+
+msgctxt "UI_MENU_COLOR_GAMMA"
+msgid "Gamma"
+msgstr "Gamma"
+
+msgctxt "UI_MENU_COLOR_GAMMA_DESC"
+msgid "Below 1 brightens dark and middle tones, above 1 darkens them; 1 leaves them."
+msgstr "Por debajo de 1 aclara los tonos oscuros y medios, por encima de 1 los oscurece; 1 los deja igual."
+
+msgctxt "UI_MENU_POST_PRESET"
+msgid "Image preset"
+msgstr "Preajuste de imagen"
+
+msgctxt "UI_MENU_POST_PRESET_DESC"
+msgid "ELZELDAPA's Colourfulness and ExposureFusion on the scene, applied before the game draws its HUD, so the HUD keeps the game's own colours (unlike the colour adjustment above, which changes the HUD with the picture)."
+msgstr "Colourfulness y ExposureFusion de ELZELDAPA sobre la escena, aplicados antes de que el juego dibuje su HUD, así el HUD mantiene los colores propios del juego (a diferencia del ajuste de color de arriba, que cambia el HUD con la imagen)."
+
+msgctxt "UI_MENU_POST_PRESET_ELZELDAPA"
+msgid "ELZELDAPA"
+msgstr "ELZELDAPA"
+
+msgctxt "UI_MENU_HDR_GROUP"
+msgid "HDR"
+msgstr "HDR"
+
+msgctxt "UI_MENU_HDR"
+msgid "HDR output"
+msgstr "Salida HDR"
+
+msgctxt "UI_MENU_HDR_DESC"
+msgid "Bright highlights on an HDR display. Needs HDR turned on in Windows (\"Use HDR\") or in a Wayland compositor with colour management; without it the picture stays SDR. Applies after a restart. The colour profile above is for SDR and is not used in HDR."
+msgstr "Reflejos brillantes en una pantalla HDR. Necesita HDR activado en Windows («Usar HDR») o en un compositor Wayland con gestión de color; sin eso la imagen se queda en SDR. Se aplica tras reiniciar. El perfil de color de arriba es para SDR y no se usa en HDR."
+
+msgctxt "UI_MENU_HDR_PEAK"
+msgid "Peak brightness"
+msgstr "Brillo máximo"
+
+msgctxt "UI_MENU_HDR_PEAK_DESC"
+msgid "Your display's peak in nits; the brightest highlights stop there."
+msgstr "El pico de tu pantalla en nits; los reflejos más brillantes se detienen ahí."
+
+msgctxt "UI_MENU_HDR_GAME"
+msgid "Game brightness"
+msgstr "Brillo del juego"
+
+msgctxt "UI_MENU_HDR_GAME_DESC"
+msgid "Nits of the picture's white (paper white). 203 is the HDR reference; raise it in a bright room."
+msgstr "Nits del blanco de la imagen (blanco papel). 203 es la referencia HDR; súbelo en una habitación luminosa."
+
+msgctxt "UI_MENU_HDR_UI"
+msgid "HUD and menu brightness"
+msgstr "Brillo del HUD y el menú"
+
+msgctxt "UI_MENU_HDR_UI_DESC"
+msgid "Nits of the HUD's and this menu's white."
+msgstr "Nits del blanco del HUD y de este menú."
+
+msgctxt "UI_MENU_HDR_HUE"
+msgid "Highlight hue correction"
+msgstr "Corrección de tono en reflejos"
+
+msgctxt "UI_MENU_HDR_HUE_DESC"
+msgid "Bright colours such as fire and sparks turn towards white as in the game's own SDR picture, matching the light they cast; 0 keeps them fully saturated."
+msgstr "Los colores brillantes como el fuego y las chispas giran hacia el blanco como en la imagen SDR propia del juego, a juego con la luz que emiten; 0 los mantiene totalmente saturados."
+
+msgctxt "UI_MENU_SHADOW_SCALE"
+msgid "Shadow resolution"
+msgstr "Resolución de sombras"
+
+msgctxt "UI_MENU_SHADOW_SCALE_DESC"
+msgid "Draws the sun's shadow map this many times larger on each side than the game's 2048x2048: sharper shadow edges and leaf shadows, for more video memory (about 85 to 130 MiB at 2x, 340 to 520 MiB at 4x). Takes effect at the next start."
+msgstr "Dibuja el mapa de sombras del sol este número de veces más grande por cada lado que el 2048x2048 del juego: bordes de sombra y sombras de hojas más nítidos, a cambio de más memoria de vídeo (de unos 85 a 130 MiB a 2x, de 340 a 520 MiB a 4x). Surte efecto en el próximo arranque."
+
+msgctxt "UI_MENU_AO"
+msgid "Ambient occlusion"
+msgstr "Oclusión ambiental"
+
+msgctxt "UI_MENU_AO_DESC"
+msgid "Darkens creases, corners and the ground under characters and objects, where little of the surrounding light reaches. High + bounce light also adds the light the surfaces on screen send back to each other: a lit wall or floor brightens and tints what faces it, even from far away. Computed on the screen after the world is lit; the game has none of its own. Each level costs more GPU time than the one before; High + bounce light is demanding, so on a weak graphics card prefer High. Takes effect at once."
+msgstr "Oscurece pliegues, esquinas y el suelo bajo personajes y objetos, donde llega poca luz del entorno. Alta + luz rebotada añade además la luz que las superficies en pantalla se devuelven entre sí: una pared o un suelo iluminado aclara y tiñe lo que tiene enfrente, incluso desde lejos. Se calcula en pantalla después de iluminar el mundo; el juego no trae ninguna propia. Cada nivel cuesta más tiempo de GPU que el anterior; Alta + luz rebotada es exigente, así que con una tarjeta gráfica débil prefiere Alta. Surte efecto al momento."
+
+msgctxt "UI_MENU_AO_OFF"
+msgid "Off"
+msgstr "Desactivada"
+
+msgctxt "UI_MENU_AO_LOW"
+msgid "Low"
+msgstr "Baja"
+
+msgctxt "UI_MENU_AO_HIGH"
+msgid "High"
+msgstr "Alta"
+
+msgctxt "UI_MENU_AO_GI"
+msgid "High + bounce light (demanding)"
+msgstr "Alta + luz rebotada (exigente)"
+
+msgctxt "UI_MENU_UPSCALING"
+msgid "Upscaler"
+msgstr "Escalador"
+
+msgctxt "UI_MENU_UPSCALING_DESC"
+msgid "A temporal upscaler in place of the game's anti-aliasing: smoother edges and less shimmer, and with a mode below Native more frames per second. NVIDIA DLSS needs an NVIDIA RTX GPU and nvngx_dlss.dll next to astralchain.exe, Intel XeSS a recent GPU and libxess.dll next to astralchain.exe; AMD FSR 3 runs on any GPU, AMD FSR 4 on a Radeon RX 6000 or newer. Automatic takes DLSS where it can run and FSR 3 elsewhere. DLSS, XeSS and FSR 4 chosen here take effect after a restart. The HUD is not touched."
+msgstr "Un escalador temporal en lugar del antialiasing del juego: bordes más suaves y menos brillo parpadeante, y con un modo por debajo de Nativa, más fotogramas por segundo. NVIDIA DLSS necesita una GPU NVIDIA RTX y nvngx_dlss.dll junto a astralchain.exe; Intel XeSS, una GPU reciente y libxess.dll junto a astralchain.exe; AMD FSR 3 funciona en cualquier GPU, AMD FSR 4 en una Radeon RX 6000 o más nueva. Automático toma DLSS donde puede funcionar y FSR 3 en lo demás. DLSS, XeSS y FSR 4 elegidos aquí surten efecto tras reiniciar. El HUD no se toca."
+
+msgctxt "UI_MENU_UPSCALING_DESC_OTHER"
+msgid "A temporal upscaler in place of the game's anti-aliasing: smoother edges and less shimmer, and with a mode below Native more frames per second. NVIDIA DLSS needs an NVIDIA RTX GPU and libnvidia-ngx-dlss.so next to astralchain, AMD FSR 3 runs on any GPU, AMD FSR 4 on a Radeon RX 6000 or newer; Automatic takes DLSS where it can run and FSR 3 elsewhere (Intel XeSS is Windows only). DLSS and FSR 4 chosen here take effect after a restart. The HUD is not touched."
+msgstr "Un escalador temporal en lugar del antialiasing del juego: bordes más suaves y menos brillo parpadeante, y con un modo por debajo de Nativa, más fotogramas por segundo. NVIDIA DLSS necesita una GPU NVIDIA RTX y libnvidia-ngx-dlss.so junto a astralchain; AMD FSR 3 funciona en cualquier GPU, AMD FSR 4 en una Radeon RX 6000 o más nueva; Automático toma DLSS donde puede funcionar y FSR 3 en lo demás (Intel XeSS es solo para Windows). DLSS y FSR 4 elegidos aquí surten efecto tras reiniciar. El HUD no se toca."
+
+msgctxt "UI_MENU_UPSCALING_OFF"
+msgid "Off"
+msgstr "Desactivado"
+
+msgctxt "UI_MENU_UPSCALING_AUTO"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt "UI_MENU_UPSCALING_UNAVAILABLE"
+msgid "not available here"
+msgstr "no disponible aquí"
+
+msgctxt "UI_MENU_UPSCALING_INSTEAD"
+msgid "not available here: %s in use"
+msgstr "no disponible aquí: %s en uso"
+
+msgctxt "UI_MENU_UPSCALING_MISSING"
+msgid "%s is missing: %s in use"
+msgstr "falta %s: %s en uso"
+
+msgctxt "UI_MENU_UPSCALING_UNTIL"
+msgid "%s until a restart"
+msgstr "%s hasta reiniciar"
+
+msgctxt "UI_MENU_UPSCALING_QUALITY"
+msgid "Upscaler mode"
+msgstr "Modo del escalador"
+
+msgctxt "UI_MENU_UPSCALING_QUALITY_DESC"
+msgid "The size the 3D scene is drawn at before the upscaler brings it to the game resolution (shown under the value). Native draws it at full size, the sharpest (DLAA under DLSS). Quality, Balanced, Performance and Ultra performance draw it at about 67, 58, 50 and 33 % for more frames per second; Ultra performance is meant for 3840 x 2160. Takes effect after a restart."
+msgstr "El tamaño al que se dibuja la escena 3D antes de que el escalador la lleve a la resolución del juego (se muestra bajo el valor). Nativa la dibuja a tamaño completo, lo más nítido (DLAA bajo DLSS). Calidad, Equilibrado, Rendimiento y Ultra rendimiento la dibujan a un 67, 58, 50 y 33 % aproximadamente para ganar fotogramas por segundo; Ultra rendimiento está pensado para 3840 x 2160. Surte efecto tras reiniciar."
+
+msgctxt "UI_MENU_UPSCALING_NATIVE"
+msgid "Native"
+msgstr "Nativa"
+
+msgctxt "UI_MENU_DLSS_QUALITY"
+msgid "Quality"
+msgstr "Calidad"
+
+msgctxt "UI_MENU_DLSS_BALANCED"
+msgid "Balanced"
+msgstr "Equilibrado"
+
+msgctxt "UI_MENU_DLSS_PERFORMANCE"
+msgid "Performance"
+msgstr "Rendimiento"
+
+msgctxt "UI_MENU_UPSCALING_ULTRA"
+msgid "Ultra performance"
+msgstr "Ultra rendimiento"
+
+msgctxt "UI_MENU_UPSCALING_MODE_OFF"
+msgid "no upscaler"
+msgstr "sin escalador"
+
+msgctxt "UI_MENU_AA"
+msgid "Game anti-aliasing"
+msgstr "Antialiasing del juego"
+
+msgctxt "UI_MENU_AA_DESC"
+msgid "The game's own anti-aliasing, SMAA, for when no upscaler runs. Off leaves the edges jagged."
+msgstr "El antialiasing propio del juego, SMAA, para cuando no funciona ningún escalador. Desactivado deja los bordes dentados."
+
+msgctxt "UI_MENU_AA_OFF"
+msgid "Off"
+msgstr "Desactivado"
+
+msgctxt "UI_MENU_AA_BY_UPSCALER"
+msgid "the upscaler smooths the edges"
+msgstr "el escalador suaviza los bordes"
+
+msgctxt "UI_MENU_FRAMEGEN"
+msgid "Frame generation"
+msgstr "Generación de fotogramas"
+
+msgctxt "UI_MENU_FRAMEGEN_DESC"
+msgid "Frames made between the game's own, for a smoother picture; the game itself keeps its frame rate. 2x shows one frame between two of the game's, 3x and 4x two and three (NVIDIA DLSS on the RTX 50 series). Automatic fills the display's refresh rate. Needs an upscaler running. It adds about half a frame of latency; on NVIDIA cards NVIDIA Reflex runs with it to keep the rest down, whatever Low latency says, and turning it on then takes a restart."
+msgstr "Fotogramas creados entre los propios del juego, para una imagen más fluida; el juego en sí mantiene su tasa de fotogramas. 2x muestra un fotograma entre dos del juego, 3x y 4x dos y tres (NVIDIA DLSS en la serie RTX 50). Automático llena la tasa de refresco de la pantalla. Necesita un escalador en marcha. Añade alrededor de medio fotograma de latencia; en tarjetas NVIDIA, NVIDIA Reflex funciona junto a él para mantener el resto bajo, diga lo que diga Baja latencia, y activarlo entonces requiere reiniciar."
+
+msgctxt "UI_MENU_FRAMEGEN_NEEDS_TAA"
+msgid "needs an upscaler"
+msgstr "necesita un escalador"
+
+msgctxt "UI_MENU_FRAMEGEN_RESTART_DESC"
+msgid "Closes the game and starts it again with frame generation and NVIDIA Reflex, which it runs with. Progress since your last save is lost."
+msgstr "Cierra el juego y lo abre de nuevo con la generación de fotogramas y NVIDIA Reflex, con el que funciona. Se pierde el progreso desde tu última partida guardada."
+
+msgctxt "UI_MENU_FRAMEGEN_METHOD"
+msgid "Frame generation method"
+msgstr "Método de generación de fotogramas"
+
+msgctxt "UI_MENU_FRAMEGEN_METHOD_DESC"
+msgid "How the frames between are made. NVIDIA DLSS: RTX 40 series or newer, with NVIDIA's frame generation library (nvngx_dlssg.dll 310.4.0 or newer) next to the game, up to 4x. AMD FSR 3: most recent GPUs, 2x. Automatic takes DLSS where it can run, else FSR 3."
+msgstr "Cómo se crean los fotogramas intermedios. NVIDIA DLSS: serie RTX 40 o más nueva, con la biblioteca de generación de fotogramas de NVIDIA (nvngx_dlssg.dll 310.4.0 o más nueva) junto al juego, hasta 4x. AMD FSR 3: la mayoría de GPU recientes, 2x. Automático toma DLSS donde puede funcionar; si no, FSR 3."
+
+msgctxt "UI_MENU_FRAMEGEN_METHOD_DLSS"
+msgid "NVIDIA DLSS"
+msgstr "NVIDIA DLSS"
+
+msgctxt "UI_MENU_FRAMEGEN_METHOD_FSR"
+msgid "AMD FSR 3"
+msgstr "AMD FSR 3"
+
+msgctxt "UI_MENU_OUTPUT_RES_AUTO"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt "UI_MENU_OUTPUT_RES_NEXT"
+msgid ", %s after restart"
+msgstr ", %s tras reiniciar"
+
+msgctxt "UI_MENU_FPS_LIMIT"
+msgid "Frame rate"
+msgstr "Tasa de fotogramas"
+
+msgctxt "UI_MENU_FPS_LIMIT_DESC"
+msgid "60 FPS runs the game's 60 fps patch; 30 FPS switches it off. Read live."
+msgstr "60 FPS activa el parche de 60 fps del juego; 30 FPS lo desactiva. Se lee en vivo."
+
+msgctxt "UI_MENU_FPS_30"
+msgid "30 FPS"
+msgstr "30 FPS"
+
+msgctxt "UI_MENU_FPS_60"
+msgid "60 FPS"
+msgstr "60 FPS"
+
+msgctxt "UI_MENU_REALTIME"
+msgid "Game speed follows the clock"
+msgstr "La velocidad del juego sigue el reloj"
+
+msgctxt "UI_MENU_REALTIME_DESC"
+msgid "Steps the game by real time, so a slow frame does not slow the game down."
+msgstr "Avanza el juego por tiempo real, así un fotograma lento no ralentiza el juego."
+
+msgctxt "UI_MENU_CLOTH_REALTIME"
+msgid "Cloth on the clock"
+msgstr "La ropa sigue el reloj"
+
+msgctxt "UI_MENU_CLOTH_REALTIME_DESC"
+msgid "Steps cloth and hair by real time as well."
+msgstr "Avanza también la ropa y el pelo por tiempo real."
+
+msgctxt "UI_MENU_HIGHFPS_FIX"
+msgid "High frame rate fixes"
+msgstr "Arreglos de tasa alta de fotogramas"
+
+msgctxt "UI_MENU_HIGHFPS_FIX_DESC"
+msgid "Corrects physics that misbehave above 30 frames per second, and objects that stay see-through or invisible above 60."
+msgstr "Corrige físicas que se comportan mal por encima de 30 fotogramas por segundo, y objetos que se quedan transparentes o invisibles por encima de 60."
+
+msgctxt "UI_MENU_GAME_LANG"
+msgid "Game language"
+msgstr "Idioma del juego"
+
+msgctxt "UI_MENU_GAME_LANG_DESC"
+msgid "Language of the game's text and voices."
+msgstr "Idioma del texto y las voces del juego."
+
+msgctxt "UI_MENU_GAME_LANG_AUTO"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt "UI_MENU_OPERATION_MODE"
+msgid "Console mode"
+msgstr "Modo de consola"
+
+msgctxt "UI_MENU_OPERATION_MODE_DESC"
+msgid "Whether the game thinks it runs docked or handheld."
+msgstr "Si el juego cree que funciona en la base o en portátil."
+
+msgctxt "UI_MENU_MODE_DOCKED"
+msgid "Docked"
+msgstr "En la base"
+
+msgctxt "UI_MENU_MODE_HANDHELD"
+msgid "Handheld"
+msgstr "Portátil"
+
+msgctxt "UI_MENU_ASSUME_FOCUS"
+msgid "Keep running out of focus"
+msgstr "Seguir funcionando sin el foco"
+
+msgctxt "UI_MENU_ASSUME_FOCUS_DESC"
+msgid "On (the default), the game keeps running while you are in another window, and the keyboard stays quiet until the window is in front again. Off, the whole game, sound included, pauses while its window is out of focus, as on the Switch when Home is pressed."
+msgstr "Activado (lo predeterminado), el juego sigue funcionando mientras estás en otra ventana, y el teclado se queda callado hasta que la ventana vuelve al frente. Desactivado, todo el juego, sonido incluido, se pausa mientras su ventana no tiene el foco, como en la Switch al pulsar Home."
+
+msgctxt "UI_MENU_HUD"
+msgid "HUD"
+msgstr "HUD"
+
+msgctxt "UI_MENU_HUD_DESC"
+msgid "Off, the game's HUD is not drawn during play; the menus stay. F12 toggles it."
+msgstr "Desactivado, el HUD del juego no se dibuja durante el juego; los menús se quedan. F12 lo activa y desactiva."
+
+msgctxt "UI_MENU_CONSOLE"
+msgid "Console window"
+msgstr "Ventana de consola"
+
+msgctxt "UI_MENU_CONSOLE_DESC"
+msgid "Show the console window when the game starts. The log is written to its file either way."
+msgstr "Muestra la ventana de consola al arrancar el juego. El registro se escribe en su archivo de todos modos."
+
+msgctxt "UI_MENU_MODS_INSTALLED"
+msgid "Installed mods"
+msgstr "Mods instalados"
+
+msgctxt "UI_MENU_MODS_NONE"
+msgid "No mods yet. Unpack a mod into the mods folder, one folder per mod with its romfs folder inside, and restart the game. TKMM can export its merged mods into a folder there too."
+msgstr "Aún no hay mods. Descomprime un mod en la carpeta de mods, una carpeta por mod con su carpeta romfs dentro, y reinicia el juego. TKMM también puede exportar sus mods combinados a una carpeta ahí."
+
+msgctxt "UI_MENU_MODS_OPEN"
+msgid "Open mods folder"
+msgstr "Abrir la carpeta de mods"
+
+msgctxt "UI_MENU_MODS_OPEN_DESC"
+msgid "Shows the folder the game loads mods from. It is created if it is missing."
+msgstr "Muestra la carpeta desde la que el juego carga los mods. Se crea si falta."
+
+msgctxt "UI_MENU_DLC_GROUP"
+msgid "Downloadable content"
+msgstr "Contenido descargable"
+
+msgctxt "UI_MENU_DLC"
+msgid "Load DLC"
+msgstr "Cargar DLC"
+
+msgctxt "UI_MENU_DLC_DESC"
+msgid "Loads the DLCs of the dlc folder next to astralchain.exe: trainings, texts and tutorial windows written by players as XML. They are built into the game's archives from your own game files at start and kept in your profile. Off: the game runs exactly as it is."
+msgstr "Carga los DLC de la carpeta dlc junto a astralchain.exe: entrenamientos, textos y ventanas de tutorial escritos por jugadores como XML. Se construyen dentro de los archivos del juego a partir de tus propios archivos del juego al arrancar y se guardan en tu perfil. Desactivado: el juego funciona exactamente como es."
+
+msgctxt "UI_MENU_DLC_LOADED"
+msgid "Loaded at this start: %s."
+msgstr "Cargados en este arranque: %s."
+
+msgctxt "UI_MENU_DLC_NONE"
+msgid "No DLC was found in the dlc folder at this start."
+msgstr "No se encontró ningún DLC en la carpeta dlc en este arranque."
+
+msgctxt "UI_MENU_DLC_OPEN"
+msgid "Open DLC folder"
+msgstr "Abrir la carpeta de DLC"
+
+msgctxt "UI_MENU_DLC_OPEN_DESC"
+msgid "Shows the folder the game loads DLCs from, one folder per DLC with its dlc.xml. It is created if it is missing."
+msgstr "Muestra la carpeta desde la que el juego carga los DLC, una carpeta por DLC con su dlc.xml. Se crea si falta."
+
+msgctxt "UI_MENU_MODS_ROW_DESC"
+msgid "Game files it replaces: %u. New files it adds: %u."
+msgstr "Archivos del juego que sustituye: %u. Archivos nuevos que añade: %u."
+
+msgctxt "UI_MENU_MODS_OVERRIDDEN"
+msgid "%u of its files come from %s, which is higher in the list."
+msgstr "%u de sus archivos vienen de %s, que está más alto en la lista."
+
+msgctxt "UI_MENU_MODS_MOVE_HINT"
+msgid "The top face button or Ctrl+Up moves it up, the left face button or Ctrl+Down moves it down. When two mods change the same file, the higher one wins. Changes apply after a restart."
+msgstr "El botón superior del mando o Ctrl+Arriba lo sube, el botón izquierdo o Ctrl+Abajo lo baja. Cuando dos mods cambian el mismo archivo, gana el de más arriba. Los cambios se aplican tras reiniciar."
+
+msgctxt "UI_MENU_MODS_EMPTY"
+msgid "This folder has no romfs, exefs or cheats files."
+msgstr "Esta carpeta no tiene archivos romfs, exefs ni cheats."
+
+msgctxt "UI_MENU_MODS_SUBSDK"
+msgid "This mod brings its own game code (a subsdk plugin or a replaced main). The port cannot load code modules, so the whole mod stays off."
+msgstr "Este mod trae su propio código de juego (un complemento subsdk o un main sustituido). El port no puede cargar módulos de código, así que el mod entero se queda desactivado."
+
+msgctxt "UI_MENU_MODS_EXEFS_LATER"
+msgid "This mod patches the game code (exefs). The game builds the patches in when it starts next (a rebuild of a few minutes); until then the whole mod stays off."
+msgstr "Este mod parchea el código del juego (exefs). El juego incorpora los parches la próxima vez que arranca (una reconstrucción de unos minutos); hasta entonces el mod entero se queda desactivado."
+
+msgctxt "UI_MENU_MODS_BAD_NAME"
+msgid "The folder name contains |, which the mod list uses between names. Rename the folder."
+msgstr "El nombre de la carpeta contiene |, que la lista de mods usa entre nombres. Renombra la carpeta."
+
+msgctxt "UI_MENU_MODS_EXEFS_UNSUPPORTED"
+msgid "This mod patches the game code (exefs) in a way the port cannot apply, so the whole mod stays off. %s"
+msgstr "Este mod parchea el código del juego (exefs) de un modo que el port no puede aplicar, así que el mod entero se queda desactivado. %s"
+
+msgctxt "UI_MENU_MODS_EXEFS_OTHER"
+msgid "Its code patches (exefs) are made for another game version."
+msgstr "Sus parches de código (exefs) están hechos para otra versión del juego."
+
+msgctxt "UI_MENU_MODS_EXEFS_ON"
+msgid "Code patches in use: %d files."
+msgstr "Parches de código en uso: %d archivos."
+
+msgctxt "UI_MENU_MODS_REPLACES_BUILTIN"
+msgid "Code patches in use: %d files. They replace the port's own patch %s, which stays off while this mod is on."
+msgstr "Parches de código en uso: %d archivos. Sustituyen al parche propio del port %s, que se queda desactivado mientras este mod esté activo."
+
+msgctxt "UI_MENU_MODS_OTHER_VERSION"
+msgid "%u of its files are made for another game version and are left out. Look for a version of this mod made for your game version."
+msgstr "%u de sus archivos están hechos para otra versión del juego y se quedan fuera. Busca una versión de este mod hecha para tu versión del juego."
+
+msgctxt "UI_MENU_MODS_UNUSED"
+msgid "not used"
+msgstr "sin usar"
+
+msgctxt "UI_MENU_MODS_CHEATS"
+msgid "Cheats: %d."
+msgstr "Trucos: %d."
+
+msgctxt "UI_MENU_MODS_CHEATS_FILE"
+msgid "Cheats for this game version are read at start from cheats\\%s in this mod."
+msgstr "Los trucos para esta versión del juego se leen al arrancar desde cheats\\%s en este mod."
+
+msgctxt "UI_MENU_VOLUME"
+msgid "Volume"
+msgstr "Volumen"
+
+msgctxt "UI_MENU_VOLUME_DESC"
+msgid "Master volume of the game."
+msgstr "Volumen maestro del juego."
+
+msgctxt "UI_MENU_AUDIO_OUTPUT"
+msgid "Audio output"
+msgstr "Salida de audio"
+
+msgctxt "UI_MENU_AUDIO_OUTPUT_DESC"
+msgid "What the game mixes. In 5.1 the centre (the voices) and the surrounds get channels of their own; it needs a 5.1 or 7.1 output. Elsewhere the 5.1 mix is folded down to stereo. Automatic picks 5.1 when the output takes it at start, stereo otherwise."
+msgstr "Lo que mezcla el juego. En 5.1 el central (las voces) y los envolventes tienen canales propios; necesita una salida 5.1 o 7.1. En lo demás, la mezcla 5.1 se reduce a estéreo. Automático elige 5.1 cuando la salida lo acepta al arrancar, estéreo si no."
+
+msgctxt "UI_MENU_AUDIO_OUTPUT_DESC_WIN"
+msgid "What the game mixes. In 5.1 the centre (the voices) and the surrounds get channels of their own; it needs a 5.1 or 7.1 output, or a headset with spatial sound on: Windows Sonic for Headphones, Dolby Atmos for Headphones or DTS Headphone:X, in the device's properties in the Windows sound settings. Elsewhere the 5.1 mix is folded down to stereo. Automatic picks 5.1 when the output takes it at start, stereo otherwise."
+msgstr "Lo que mezcla el juego. En 5.1 el central (las voces) y los envolventes tienen canales propios; necesita una salida 5.1 o 7.1, o unos auriculares con sonido espacial activado: Windows Sonic para auriculares, Dolby Atmos para auriculares o DTS Headphone:X, en las propiedades del dispositivo en los ajustes de sonido de Windows. En lo demás, la mezcla 5.1 se reduce a estéreo. Automático elige 5.1 cuando la salida lo acepta al arrancar, estéreo si no."
+
+msgctxt "UI_MENU_AUDIO_AUTO"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt "UI_MENU_AUDIO_STEREO"
+msgid "Stereo"
+msgstr "Estéreo"
+
+msgctxt "UI_MENU_AUDIO_51"
+msgid "5.1"
+msgstr "5.1"
+
+msgctxt "UI_MENU_AUDIO_TAKES_51_SPATIAL"
+msgid "%s: Windows spatial sound is on and turns 5.1 into surround on headphones."
+msgstr "%s: el sonido espacial de Windows está activado y convierte el 5.1 en envolvente en los auriculares."
+
+msgctxt "UI_MENU_AUDIO_TAKES_51"
+msgid "%s: %d channels, 5.1 goes out as it is."
+msgstr "%s: %d canales, el 5.1 sale tal cual."
+
+msgctxt "UI_MENU_AUDIO_FOLDS_51"
+msgid "%s: %d channels, no 5.1: a 5.1 mix is folded down to stereo."
+msgstr "%s: %d canales, sin 5.1: una mezcla 5.1 se reduce a estéreo."
+
+msgctxt "UI_MENU_AUDIO_SONIC_HINT"
+msgid "With headphones, turn on Windows Sonic for Headphones (or Dolby Atmos, DTS Headphone:X) in the device's properties."
+msgstr "Con auriculares, activa Windows Sonic para auriculares (o Dolby Atmos, DTS Headphone:X) en las propiedades del dispositivo."
+
+msgctxt "UI_MENU_AUDIO_SENDING"
+msgid "The game sends %d channels."
+msgstr "El juego envía %d canales."
+
+msgctxt "UI_MENU_AUDIO_NO_DEVICE"
+msgid "No audio output found."
+msgstr "No se encontró ninguna salida de audio."
+
+msgctxt "UI_MENU_AUDIO_MIX_HINT"
+msgid "Choose 5.1 above and restart the game to set each speaker."
+msgstr "Elige 5.1 arriba y reinicia el juego para ajustar cada altavoz."
+
+msgctxt "UI_MENU_AUDIO_GROUP_OUTPUT"
+msgid "Speakers and headphones"
+msgstr "Altavoces y auriculares"
+
+msgctxt "UI_MENU_AUDIO_GROUP_MIX"
+msgid "Speaker mix"
+msgstr "Mezcla de altavoces"
+
+msgctxt "UI_MENU_AUDIO_RESTART_DESC"
+msgid "Closes the game and starts it again with the new audio output. Progress since your last save is lost."
+msgstr "Cierra el juego y lo abre de nuevo con la nueva salida de audio. Se pierde el progreso desde tu última partida guardada."
+
+msgctxt "UI_MENU_AUDIO_TEST"
+msgid "Test speakers"
+msgstr "Probar altavoces"
+
+msgctxt "UI_MENU_AUDIO_TEST_DESC"
+msgid "Plays a noise on each speaker in turn, as an A/V receiver does: check that every speaker works and sits where the diagram shows it. The game's sound is muted meanwhile. Press again to stop."
+msgstr "Reproduce un ruido en cada altavoz por turno, como un receptor A/V: comprueba que cada altavoz funciona y está donde muestra el diagrama. El sonido del juego se silencia mientras tanto. Pulsa de nuevo para parar."
+
+msgctxt "UI_MENU_AUDIO_TEST_START"
+msgid "Start"
+msgstr "Empezar"
+
+msgctxt "UI_MENU_AUDIO_TEST_STOP"
+msgid "press to stop"
+msgstr "pulsa para parar"
+
+msgctxt "UI_MENU_AUDIO_PRESET"
+msgid "Mix"
+msgstr "Mezcla"
+
+msgctxt "UI_MENU_AUDIO_PRESET_DESC"
+msgid "Ready-made mixes. Balanced: the recommended mix. Clear voices: the dialogue in front, softer surrounds. Immersive: stronger surrounds, and the bass to the subwoofer. Moving any speaker below makes it Custom."
+msgstr "Mezclas listas. Equilibrada: la mezcla recomendada. Voces claras: el diálogo al frente, envolventes más suaves. Inmersiva: envolventes más fuertes, y los graves al subwoofer. Mover cualquier altavoz de abajo la convierte en Personalizada."
+
+msgctxt "UI_MENU_AUDIO_PRESET_BALANCED"
+msgid "Balanced"
+msgstr "Equilibrada"
+
+msgctxt "UI_MENU_AUDIO_PRESET_VOICES"
+msgid "Clear voices"
+msgstr "Voces claras"
+
+msgctxt "UI_MENU_AUDIO_PRESET_IMMERSIVE"
+msgid "Immersive"
+msgstr "Inmersiva"
+
+msgctxt "UI_MENU_AUDIO_PRESET_CUSTOM"
+msgid "Custom"
+msgstr "Personalizada"
+
+msgctxt "UI_MENU_AUDIO_FRONT_LEFT"
+msgid "Front left"
+msgstr "Frontal izquierdo"
+
+msgctxt "UI_MENU_AUDIO_FRONT_RIGHT"
+msgid "Front right"
+msgstr "Frontal derecho"
+
+msgctxt "UI_MENU_AUDIO_CENTER"
+msgid "Centre (voices)"
+msgstr "Central (voces)"
+
+msgctxt "UI_MENU_AUDIO_SURROUND_LEFT"
+msgid "Surround left"
+msgstr "Envolvente izquierdo"
+
+msgctxt "UI_MENU_AUDIO_SURROUND_RIGHT"
+msgid "Surround right"
+msgstr "Envolvente derecho"
+
+msgctxt "UI_MENU_AUDIO_SUBWOOFER"
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+msgctxt "UI_MENU_AUDIO_FRONT_DESC"
+msgid "Level of this front speaker. The fronts carry mostly the music, which the game mixes in stereo, and the sounds in front of you; lowering them lowers the music most. For the music alone, use the game's own music volume."
+msgstr "Nivel de este altavoz frontal. Los frontales llevan sobre todo la música, que el juego mezcla en estéreo, y los sonidos que tienes delante; bajarlos baja sobre todo la música. Para la música sola, usa el volumen de música propio del juego."
+
+msgctxt "UI_MENU_AUDIO_CENTER_DESC"
+msgid "Level of the centre speaker, where the voices and the interface sounds are. Lower it if voices or beeps are too loud; -2 dB keeps them near their level in stereo."
+msgstr "Nivel del altavoz central, donde están las voces y los sonidos de la interfaz. Bájalo si las voces o los pitidos suenan demasiado fuertes; -2 dB los mantiene cerca de su nivel en estéreo."
+
+msgctxt "UI_MENU_AUDIO_SURROUND_DESC"
+msgid "Level of this surround speaker. The surrounds carry the ambience, the reverb and the sounds beside and behind you."
+msgstr "Nivel de este altavoz envolvente. Los envolventes llevan el ambiente, la reverberación y los sonidos a tu lado y detrás de ti."
+
+msgctxt "UI_MENU_AUDIO_SUBWOOFER_DESC"
+msgid "Level of the subwoofer. The game sends it nothing of its own: turn on Bass to subwoofer to give it the low end of the other speakers."
+msgstr "Nivel del subwoofer. El juego no le envía nada propio: activa Graves al subwoofer para darle los graves de los demás altavoces."
+
+msgctxt "UI_MENU_AUDIO_BASS"
+msgid "Bass to subwoofer"
+msgstr "Graves al subwoofer"
+
+msgctxt "UI_MENU_AUDIO_BASS_DESC"
+msgid "Sends the bass (below 120 Hz) of the other five speakers to the subwoofer. Leave it off with headphones, or when your receiver already manages the bass."
+msgstr "Envía los graves (por debajo de 120 Hz) de los otros cinco altavoces al subwoofer. Déjalo desactivado con auriculares, o cuando tu receptor ya gestiona los graves."
+
+msgctxt "UI_MENU_SPK_LEFT"
+msgid "Left"
+msgstr "Izquierdo"
+
+msgctxt "UI_MENU_SPK_RIGHT"
+msgid "Right"
+msgstr "Derecho"
+
+msgctxt "UI_MENU_SPK_CENTER"
+msgid "Centre"
+msgstr "Central"
+
+msgctxt "UI_MENU_SPK_SURROUND_LEFT"
+msgid "Surround L"
+msgstr "Envolvente I"
+
+msgctxt "UI_MENU_SPK_SURROUND_RIGHT"
+msgid "Surround R"
+msgstr "Envolvente D"
+
+msgctxt "UI_MENU_SPK_SUB"
+msgid "Sub"
+msgstr "Sub"
+
+msgctxt "UI_MENU_SPK_YOU"
+msgid "You"
+msgstr "Tú"
+
+msgctxt "UI_MENU_MOTION"
+msgid "Motion controls"
+msgstr "Controles por movimiento"
+
+msgctxt "UI_MENU_MOTION_DESC"
+msgid "Aiming with the controller's gyroscope."
+msgstr "Apuntar con el giroscopio del mando."
+
+msgctxt "UI_MENU_RUMBLE_STRENGTH"
+msgid "Vibration strength"
+msgstr "Fuerza de vibración"
+
+msgctxt "UI_MENU_RUMBLE_STRENGTH_DESC"
+msgid "How strong the controller vibrates."
+msgstr "Qué tan fuerte vibra el mando."
+
+msgctxt "UI_MENU_RUMBLE_CURVE"
+msgid "Vibration curve"
+msgstr "Curva de vibración"
+
+msgctxt "UI_MENU_RUMBLE_CURVE_DESC"
+msgid "Lower values make weak vibration stronger."
+msgstr "Los valores más bajos hacen más fuerte la vibración débil."
+
+msgctxt "UI_MENU_RUMBLE_TRIGGERS"
+msgid "Trigger vibration (Xbox)"
+msgstr "Vibración de gatillos (Xbox)"
+
+msgctxt "UI_MENU_RUMBLE_TRIGGERS_DESC"
+msgid "Vibrates the triggers of an Xbox controller too."
+msgstr "Hace vibrar también los gatillos de un mando de Xbox."
+
+msgctxt "UI_MENU_PAD_LAYOUT"
+msgid "Button layout"
+msgstr "Disposición de botones"
+
+msgctxt "UI_MENU_PAD_LAYOUT_DESC"
+msgid "Which button is A. Nintendo: the right one, as on a Switch. Xbox: the bottom one, as labelled on an Xbox controller. PlayStation: the bottom one as labelled (cross) and the rest by position, to match the PlayStation button mod. Automatic picks Nintendo for controllers with Nintendo labels, PlayStation for PlayStation controllers and Xbox for the others. Which controller the game's prompts show is set under Button prompts."
+msgstr "Qué botón es la A. Nintendo: el de la derecha, como en una Switch. Xbox: el de abajo, como está rotulado en un mando de Xbox. PlayStation: el de abajo como está rotulado (la cruz) y el resto por posición, a juego con el mod de botones de PlayStation. Automático elige Nintendo para mandos con rótulos de Nintendo, PlayStation para mandos de PlayStation y Xbox para los demás. Qué mando muestran los iconos del juego se define en Iconos de botones."
+
+msgctxt "UI_MENU_PAD_LAYOUT_AUTO"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt "UI_MENU_PAD_LAYOUT_NINTENDO"
+msgid "Nintendo (A right)"
+msgstr "Nintendo (A a la derecha)"
+
+msgctxt "UI_MENU_PAD_LAYOUT_XBOX"
+msgid "Xbox (A bottom)"
+msgstr "Xbox (A abajo)"
+
+msgctxt "UI_MENU_PAD_LAYOUT_PLAYSTATION"
+msgid "PlayStation (A bottom)"
+msgstr "PlayStation (A abajo)"
+
+msgctxt "UI_MENU_PAD_LAYOUT_IN_USE"
+msgid "in use: %s"
+msgstr "en uso: %s"
+
+msgctxt "UI_MENU_PROMPTS"
+msgid "Button prompts"
+msgstr "Iconos de botones"
+
+msgctxt "UI_MENU_PROMPTS_DESC"
+msgid "Which controller's buttons the game's prompts show. Automatic follows the controller in use (the Xbox or PlayStation mod when built, else Nintendo). Nintendo: the game's own. Xbox and PlayStation: button mods drawn for one layout each (a loaded mod forces its layout: Xbox for the Xbox mod, PlayStation for the PlayStation mod). The game reads its prompts at start, so they change after a restart."
+msgstr "Los botones de qué mando muestran los iconos del juego. Automático sigue el mando en uso (el mod de Xbox o PlayStation cuando está construido; si no, Nintendo). Nintendo: los propios del juego. Xbox y PlayStation: mods de botones dibujados para una disposición cada uno (un mod cargado fuerza su disposición: Xbox para el mod de Xbox, PlayStation para el de PlayStation). El juego lee sus iconos al arrancar, así que cambian tras reiniciar."
+
+msgctxt "UI_MENU_PROMPTS_AUTO"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt "UI_MENU_PROMPTS_NINTENDO"
+msgid "Nintendo"
+msgstr "Nintendo"
+
+msgctxt "UI_MENU_PROMPTS_XBOX"
+msgid "Xbox"
+msgstr "Xbox"
+
+msgctxt "UI_MENU_PROMPTS_PLAYSTATION"
+msgid "PlayStation"
+msgstr "PlayStation"
+
+msgctxt "UI_MENU_PROMPTS_KEYBOARD"
+msgid "Keyboard"
+msgstr "Teclado"
+
+msgctxt "UI_MENU_PROMPTS_MISSING"
+msgid "prompt files missing: run the setup again"
+msgstr "faltan los archivos de iconos: ejecuta la instalación de nuevo"
+
+msgctxt "UI_MENU_PROMPTS_FAILED"
+msgid "prompt files damaged: run the setup again"
+msgstr "archivos de iconos dañados: ejecuta la instalación de nuevo"
+
+msgctxt "UI_MENU_PROMPTS_RESTART"
+msgid "prompts change after restart"
+msgstr "los iconos cambian tras reiniciar"
+
+msgctxt "UI_MENU_PROMPTS_OFF_SHAPE"
+msgid "off at a game resolution not 16:9"
+msgstr "desactivados con una resolución del juego que no es 16:9"
+
+msgctxt "UI_MENU_PROMPTS_OFF_MODS"
+msgid "off: a RomFS mod replaces their files"
+msgstr "desactivados: un mod de RomFS sustituye sus archivos"
+
+msgctxt "UI_MENU_PROMPTS_OFF_PATCHES"
+msgid "off while AC_ROMFS_PATCHES is set"
+msgstr "desactivados mientras AC_ROMFS_PATCHES esté definido"
+
+msgctxt "UI_MENU_RESTART"
+msgid "Restart now"
+msgstr "Reiniciar ahora"
+
+msgctxt "UI_MENU_RESTART_DESC"
+msgid "Closes the game and starts it again with the new prompts. Progress since your last save is lost."
+msgstr "Cierra el juego y lo abre de nuevo con los nuevos iconos. Se pierde el progreso desde tu última partida guardada."
+
+msgctxt "UI_MENU_RESTART_CONFIRM"
+msgid "Restart the game now? Progress since your last save is lost."
+msgstr "¿Reiniciar el juego ahora? Se pierde el progreso desde tu última partida guardada."
+
+msgctxt "UI_MENU_RESTART_YES"
+msgid "Restart"
+msgstr "Reiniciar"
+
+msgctxt "UI_MENU_RESTART_SAVING"
+msgid "The game is saving: Restart is possible in a moment."
+msgstr "El juego está guardando: podrás reiniciar en un momento."
+
+msgctxt "UI_MENU_LSTICK_DEADZONE"
+msgid "Left stick dead zone"
+msgstr "Zona muerta del stick izquierdo"
+
+msgctxt "UI_MENU_RSTICK_DEADZONE"
+msgid "Right stick dead zone"
+msgstr "Zona muerta del stick derecho"
+
+msgctxt "UI_MENU_STICK_DEADZONE_DESC"
+msgid "How far a gamepad stick moves before the game sees it. Raise it if the character or the camera moves on its own: let go of the stick, read \"stick now\" and set the dead zone a few percent above it."
+msgstr "Cuánto se mueve un stick del mando antes de que el juego lo note. Súbela si el personaje o la cámara se mueven solos: suelta el stick, lee «stick ahora» y pon la zona muerta unos puntos por encima."
+
+msgctxt "UI_MENU_STICK_DEADZONE_NOW"
+msgid "stick now: %.0f %%"
+msgstr "stick ahora: %.0f %%"
+
+msgctxt "UI_MENU_TRIGGER_THRESHOLD"
+msgid "Trigger threshold"
+msgstr "Umbral de gatillo"
+
+msgctxt "UI_MENU_TRIGGER_THRESHOLD_DESC"
+msgid "How far a gamepad trigger (ZL, ZR) is pulled before the game sees it pressed. 0 reacts to the slightest pull. Raise it if a trigger presses on its own: let go of it, read \"triggers now\" and set the threshold a few percent above it."
+msgstr "Cuánto se aprieta un gatillo del mando (ZL, ZR) antes de que el juego lo note pulsado. 0 reacciona al menor toque. Súbelo si un gatillo se pulsa solo: suéltalo, lee «gatillos ahora» y pon el umbral unos puntos por encima."
+
+msgctxt "UI_MENU_TRIGGER_THRESHOLD_NOW"
+msgid "triggers now: L %.0f %%, R %.0f %%"
+msgstr "gatillos ahora: I %.0f %%, D %.0f %%"
+
+msgctxt "UI_MENU_STICK_SENS"
+msgid "Stick camera speed"
+msgstr "Velocidad de cámara del stick"
+
+msgctxt "UI_MENU_STICK_SENS_DESC"
+msgid "Multiplies the game's own right-stick camera speed, top speed included, at each of the game's five camera sensitivities. The mouse keeps its own setting."
+msgstr "Multiplica la velocidad de cámara propia del juego con el stick derecho, velocidad máxima incluida, en cada una de las cinco sensibilidades de cámara del juego. El ratón mantiene su propio ajuste."
+
+msgctxt "UI_MENU_MOUSE_SENS"
+msgid "Mouse camera sensitivity"
+msgstr "Sensibilidad de cámara del ratón"
+
+msgctxt "UI_MENU_MOUSE_SENS_DESC"
+msgid "How fast the mouse turns the camera."
+msgstr "Qué tan rápido gira la cámara el ratón."
+
+msgctxt "UI_MENU_WALK_KEY"
+msgid "Walk key"
+msgstr "Tecla de caminar"
+
+msgctxt "UI_MENU_WALK_KEY_DESC"
+msgid "Hold it to tilt the keyboard's sticks part of the way, so the keyboard walks instead of runs. The walk scale sets how far. A controller and the mouse are not affected."
+msgstr "Mantenla para inclinar los sticks del teclado solo parte del recorrido, así el teclado camina en vez de correr. La escala de caminar define cuánto. Un mando y el ratón no se ven afectados."
+
+msgctxt "UI_MENU_WALK_KEY_TAKEN"
+msgid "also %s"
+msgstr "también %s"
+
+msgctxt "UI_MENU_WALK_SCALE"
+msgid "Walk scale"
+msgstr "Escala de caminar"
+
+msgctxt "UI_MENU_WALK_SCALE_DESC"
+msgid "The tilt the keyboard's sticks get while the walk key is held. Half is a walk, the full tilt a run."
+msgstr "La inclinación que reciben los sticks del teclado mientras se mantiene la tecla de caminar. La mitad es caminar, la inclinación completa es correr."
+
+msgctxt "UI_BINDS_HELP"
+msgid "Select a cell and press A or Enter, then the key, mouse button or controller button. Delete or X clears a cell. A key in use moves here; a controller button swaps with the one it replaces."
+msgstr "Selecciona una celda y pulsa A o Intro, luego la tecla, el botón de ratón o el botón de mando. Supr o X limpia una celda. Una tecla en uso se mueve aquí; un botón de mando se intercambia con el que sustituye."
+
+msgctxt "UI_BINDS_COL_KEY1"
+msgid "Key 1"
+msgstr "Tecla 1"
+
+msgctxt "UI_BINDS_COL_KEY2"
+msgid "Key 2"
+msgstr "Tecla 2"
+
+msgctxt "UI_BINDS_COL_PAD"
+msgid "Controller"
+msgstr "Mando"
+
+msgctxt "UI_BINDS_GROUP_BUTTONS"
+msgid "Buttons"
+msgstr "Botones"
+
+msgctxt "UI_BINDS_GROUP_MOVE"
+msgid "Movement"
+msgstr "Movimiento"
+
+msgctxt "UI_BINDS_GROUP_CAMERA"
+msgid "Camera"
+msgstr "Cámara"
+
+msgctxt "UI_BINDS_PRESS_KEY"
+msgid "Press a key or mouse button for %s"
+msgstr "Pulsa una tecla o un botón de ratón para %s"
+
+msgctxt "UI_BINDS_PRESS_PAD"
+msgid "Press a controller button for %s"
+msgstr "Pulsa un botón de mando para %s"
+
+msgctxt "UI_BINDS_CANCEL_HINT"
+msgid "Wait %d s to cancel"
+msgstr "Espera %d s para cancelar"
+
+msgctxt "UI_BINDS_TAKEN"
+msgid "%s was taken from %s"
+msgstr "%s se quitó de %s"
+
+msgctxt "UI_BINDS_SWAPPED"
+msgid "%s swapped with %s"
+msgstr "%s se intercambió con %s"
+
+msgctxt "UI_BINDS_RESET"
+msgid "Reset all buttons"
+msgstr "Restablecer todos los botones"
+
+msgctxt "UI_BINDS_RESET_DESC"
+msgid "Back to the default keys and controller buttons. The button layout above applies again: remapped controller buttons stay where you put them until this reset."
+msgstr "Vuelve a las teclas y botones de mando predeterminados. La disposición de botones de arriba se aplica de nuevo: los botones de mando reasignados se quedan donde los pusiste hasta este restablecimiento."
+
+msgctxt "UI_BIND_A"
+msgid "A"
+msgstr "A"
+
+msgctxt "UI_BIND_B"
+msgid "B"
+msgstr "B"
+
+msgctxt "UI_BIND_X"
+msgid "X"
+msgstr "X"
+
+msgctxt "UI_BIND_Y"
+msgid "Y"
+msgstr "Y"
+
+msgctxt "UI_BIND_LCLICK"
+msgid "Left stick click"
+msgstr "Clic del stick izquierdo"
+
+msgctxt "UI_BIND_RCLICK"
+msgid "Right stick click"
+msgstr "Clic del stick derecho"
+
+msgctxt "UI_BIND_L"
+msgid "L"
+msgstr "L"
+
+msgctxt "UI_BIND_R"
+msgid "R"
+msgstr "R"
+
+msgctxt "UI_BIND_ZL"
+msgid "ZL"
+msgstr "ZL"
+
+msgctxt "UI_BIND_ZR"
+msgid "ZR"
+msgstr "ZR"
+
+msgctxt "UI_BIND_PLUS"
+msgid "Plus"
+msgstr "Más"
+
+msgctxt "UI_BIND_MINUS"
+msgid "Minus"
+msgstr "Menos"
+
+msgctxt "UI_BIND_LEFT"
+msgid "D-pad left"
+msgstr "Cruceta izquierda"
+
+msgctxt "UI_BIND_UP"
+msgid "D-pad up"
+msgstr "Cruceta arriba"
+
+msgctxt "UI_BIND_RIGHT"
+msgid "D-pad right"
+msgstr "Cruceta derecha"
+
+msgctxt "UI_BIND_DOWN"
+msgid "D-pad down"
+msgstr "Cruceta abajo"
+
+msgctxt "UI_BIND_LSTICK_LEFT"
+msgid "Move left"
+msgstr "Moverse a la izquierda"
+
+msgctxt "UI_BIND_LSTICK_UP"
+msgid "Move forward"
+msgstr "Avanzar"
+
+msgctxt "UI_BIND_LSTICK_RIGHT"
+msgid "Move right"
+msgstr "Moverse a la derecha"
+
+msgctxt "UI_BIND_LSTICK_DOWN"
+msgid "Move back"
+msgstr "Retroceder"
+
+msgctxt "UI_BIND_RSTICK_LEFT"
+msgid "Camera left"
+msgstr "Cámara a la izquierda"
+
+msgctxt "UI_BIND_RSTICK_UP"
+msgid "Camera up"
+msgstr "Cámara arriba"
+
+msgctxt "UI_BIND_RSTICK_RIGHT"
+msgid "Camera right"
+msgstr "Cámara a la derecha"
+
+msgctxt "UI_BIND_RSTICK_DOWN"
+msgid "Camera down"
+msgstr "Cámara abajo"
+
+msgctxt "UI_BIND_DESC_A"
+msgid "Interact, pick up, talk."
+msgstr "Interactuar, recoger, hablar."
+
+msgctxt "UI_BIND_DESC_B"
+msgid "Dodge, cancel, go back."
+msgstr "Esquivar, cancelar, volver."
+
+msgctxt "UI_BIND_DESC_X"
+msgid "Use the equipped item."
+msgstr "Usar el objeto equipado."
+
+msgctxt "UI_BIND_DESC_Y"
+msgid "Switch the Legion."
+msgstr "Cambiar de Legion."
+
+msgctxt "UI_BIND_DESC_LCLICK"
+msgid "Sprint."
+msgstr "Esprintar."
+
+msgctxt "UI_BIND_DESC_RCLICK"
+msgid "Re-centre the camera."
+msgstr "Recentrar la cámara."
+
+msgctxt "UI_BIND_DESC_L"
+msgid "Legion action."
+msgstr "Acción de Legion."
+
+msgctxt "UI_BIND_DESC_R"
+msgid "Recall the Legion."
+msgstr "Retirar al Legion."
+
+msgctxt "UI_BIND_DESC_ZL"
+msgid "Legion and chain actions."
+msgstr "Acciones de Legion y de cadena."
+
+msgctxt "UI_BIND_DESC_ZR"
+msgid "Attack."
+msgstr "Atacar."
+
+msgctxt "UI_BIND_DESC_PLUS"
+msgid "Open the IRIS."
+msgstr "Abrir el IRIS."
+
+msgctxt "UI_BIND_DESC_MINUS"
+msgid "Pause."
+msgstr "Pausa."
+
+msgctxt "UI_BIND_DESC_DPAD"
+msgid "Switch weapons (up and down)."
+msgstr "Cambiar de arma (arriba y abajo)."
+
+msgctxt "UI_BIND_DESC_MOVE"
+msgid "Moves the character like the left stick. The controller's left stick always works too."
+msgstr "Mueve al personaje como el stick izquierdo. El stick izquierdo del mando también funciona siempre."
+
+msgctxt "UI_BIND_DESC_CAMERA"
+msgid "Turns the camera like the right stick. The mouse and the controller's right stick always work too."
+msgstr "Gira la cámara como el stick derecho. El ratón y el stick derecho del mando también funcionan siempre."
+
+msgctxt "UI_KEY_SPACE"
+msgid "Space"
+msgstr "Espacio"
+
+msgctxt "UI_KEY_TAB"
+msgid "Tab"
+msgstr "Tab"
+
+msgctxt "UI_KEY_LSHIFT"
+msgid "Left Shift"
+msgstr "Mayús izquierdo"
+
+msgctxt "UI_KEY_LCTRL"
+msgid "Left Ctrl"
+msgstr "Ctrl izquierdo"
+
+msgctxt "UI_KEY_UP"
+msgid "Up arrow"
+msgstr "Flecha arriba"
+
+msgctxt "UI_KEY_DOWN"
+msgid "Down arrow"
+msgstr "Flecha abajo"
+
+msgctxt "UI_KEY_LEFT"
+msgid "Left arrow"
+msgstr "Flecha izquierda"
+
+msgctxt "UI_KEY_RIGHT"
+msgid "Right arrow"
+msgstr "Flecha derecha"
+
+msgctxt "UI_KEY_MOUSE_L"
+msgid "Left mouse"
+msgstr "Ratón izquierdo"
+
+msgctxt "UI_KEY_MOUSE_R"
+msgid "Right mouse"
+msgstr "Ratón derecho"
+
+msgctxt "UI_KEY_MOUSE_M"
+msgid "Middle mouse"
+msgstr "Ratón central"
+
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse 4"
+msgstr "Ratón 4"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse 5"
+msgstr "Ratón 5"
+
+msgctxt "UI_KEY_ENTER"
+msgid "Enter"
+msgstr "Intro"
+
+msgctxt "UI_KEY_BACKSPACE"
+msgid "Backspace"
+msgstr "Retroceso"
+
+msgctxt "UI_KEY_RSHIFT"
+msgid "Right Shift"
+msgstr "Mayús derecho"
+
+msgctxt "UI_KEY_RCTRL"
+msgid "Right Ctrl"
+msgstr "Ctrl derecho"
+
+msgctxt "UI_KEY_LALT"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "UI_KEY_CAPSLOCK"
+msgid "Caps Lock"
+msgstr "Bloq Mayús"
+
+msgctxt "UI_KEY_INSERT"
+msgid "Insert"
+msgstr "Insert"
+
+msgctxt "UI_KEY_DELETE"
+msgid "Delete"
+msgstr "Supr"
+
+msgctxt "UI_KEY_HOME"
+msgid "Home"
+msgstr "Inicio"
+
+msgctxt "UI_KEY_END"
+msgid "End"
+msgstr "Fin"
+
+msgctxt "UI_KEY_PAGEUP"
+msgid "Page Up"
+msgstr "Re Pág"
+
+msgctxt "UI_KEY_PAGEDOWN"
+msgid "Page Down"
+msgstr "Av Pág"
+
+msgctxt "UI_KEY_NUM_FMT"
+msgid "Num %s"
+msgstr "Num %s"
+
+msgctxt "UI_PAD_SOUTH"
+msgid "Bottom button"
+msgstr "Botón inferior"
+
+msgctxt "UI_PAD_EAST"
+msgid "Right button"
+msgstr "Botón derecho"
+
+msgctxt "UI_PAD_WEST"
+msgid "Left button"
+msgstr "Botón izquierdo"
+
+msgctxt "UI_PAD_NORTH"
+msgid "Top button"
+msgstr "Botón superior"
+
+msgctxt "UI_PAD_LSTICK"
+msgid "Left stick"
+msgstr "Stick izquierdo"
+
+msgctxt "UI_PAD_RSTICK"
+msgid "Right stick"
+msgstr "Stick derecho"
+
+msgctxt "UI_PAD_L"
+msgid "Left bumper"
+msgstr "Botón superior izquierdo"
+
+msgctxt "UI_PAD_R"
+msgid "Right bumper"
+msgstr "Botón superior derecho"
+
+msgctxt "UI_PAD_START"
+msgid "Start"
+msgstr "Start"
+
+msgctxt "UI_PAD_BACK"
+msgid "Back"
+msgstr "Back"
+
+msgctxt "UI_PAD_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "Cruceta izquierda"
+
+msgctxt "UI_PAD_DPAD_UP"
+msgid "D-pad up"
+msgstr "Cruceta arriba"
+
+msgctxt "UI_PAD_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "Cruceta derecha"
+
+msgctxt "UI_PAD_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "Cruceta abajo"
+
+msgctxt "UI_PAD_ZL"
+msgid "Left trigger"
+msgstr "Gatillo izquierdo"
+
+msgctxt "UI_PAD_ZR"
+msgid "Right trigger"
+msgstr "Gatillo derecho"
+
+msgctxt "UI_PAD_LPADDLE1"
+msgid "Left back button"
+msgstr "Botón trasero izquierdo"
+
+msgctxt "UI_PAD_RPADDLE1"
+msgid "Right back button"
+msgstr "Botón trasero derecho"
+
+msgctxt "UI_PAD_LPADDLE2"
+msgid "Left back button 2"
+msgstr "Botón trasero izquierdo 2"
+
+msgctxt "UI_PAD_RPADDLE2"
+msgid "Right back button 2"
+msgstr "Botón trasero derecho 2"
+
+msgctxt "UI_PAD_CROSS"
+msgid "Cross"
+msgstr "Cruz"
+
+msgctxt "UI_PAD_CIRCLE"
+msgid "Circle"
+msgstr "Círculo"
+
+msgctxt "UI_PAD_SQUARE"
+msgid "Square"
+msgstr "Cuadrado"
+
+msgctxt "UI_PAD_TRIANGLE"
+msgid "Triangle"
+msgstr "Triángulo"
+
+msgctxt "UI_MENU_MENU_LANG"
+msgid "Menu language"
+msgstr "Idioma del menú"
+
+msgctxt "UI_MENU_MENU_LANG_DESC"
+msgid "Language of this menu and the overlay."
+msgstr "Idioma de este menú y del panel."
+
+msgctxt "UI_MENU_MENU_LANG_AUTO"
+msgid "Automatic (from Windows)"
+msgstr "Automático (desde Windows)"
+
+msgctxt "UI_MENU_LANGNAME_EN"
+msgid "English"
+msgstr "English"
+
+msgctxt "UI_MENU_LANGNAME_JA"
+msgid "日本語"
+msgstr "日本語"
+
+msgctxt "UI_MENU_LANGNAME_FR"
+msgid "Français"
+msgstr "Français"
+
+msgctxt "UI_MENU_LANGNAME_DE"
+msgid "Deutsch"
+msgstr "Deutsch"
+
+msgctxt "UI_MENU_LANGNAME_IT"
+msgid "Italiano"
+msgstr "Italiano"
+
+msgctxt "UI_MENU_LANGNAME_ES"
+msgid "Español"
+msgstr "Español"
+
+msgctxt "UI_MENU_LANGNAME_NL"
+msgid "Nederlands"
+msgstr "Nederlands"
+
+msgctxt "UI_MENU_LANGNAME_RU"
+msgid "Русский"
+msgstr "Русский"
+
+msgctxt "UI_MENU_LANGNAME_ZH_HANS"
+msgid "简体中文"
+msgstr "简体中文"
+
+msgctxt "UI_MENU_LANGNAME_ZH_HANT"
+msgid "繁體中文"
+msgstr "繁體中文"
+
+msgctxt "UI_MENU_LANGNAME_KO"
+msgid "한국어"
+msgstr "한국어"
+
+msgctxt "UI_MENU_LANGNAME_PT_BR"
+msgid "Português (Brasil)"
+msgstr "Português (Brasil)"
+
+msgctxt "UI_MENU_ADV_WARNING"
+msgid "These settings are for testing and troubleshooting. Change them only when you know why."
+msgstr "Estos ajustes son para pruebas y resolución de problemas. Cámbialos solo cuando sepas por qué."
+
+msgctxt "UI_MENU_GROUP_SCHED"
+msgid "Scheduling"
+msgstr "Planificación"
+
+msgctxt "UI_MENU_GROUP_SHADERS"
+msgid "Shaders and pipelines"
+msgstr "Shaders y pipelines"
+
+msgctxt "UI_MENU_GROUP_TEXMEM"
+msgid "Textures and memory"
+msgstr "Texturas y memoria"
+
+msgctxt "UI_MENU_GROUP_FIXES"
+msgid "Render fixes"
+msgstr "Arreglos de renderizado"
+
+msgctxt "UI_MENU_GROUP_VULKAN"
+msgid "Vulkan"
+msgstr "Vulkan"
+
+msgctxt "UI_MENU_GROUP_DIAG"
+msgid "Diagnostics"
+msgstr "Diagnósticos"
+
+msgctxt "UI_MENU_ASYNC_PREEMPT"
+msgid "Virtual core preemption"
+msgstr "Expropiación de núcleos virtuales"
+
+msgctxt "UI_MENU_ASYNC_PREEMPT_DESC"
+msgid "Lets a game thread interrupt another one on the same virtual core."
+msgstr "Permite que un hilo del juego interrumpa a otro en el mismo núcleo virtual."
+
+msgctxt "UI_MENU_PREEMPT_OFF"
+msgid "Off"
+msgstr "Desactivada"
+
+msgctxt "UI_MENU_PREEMPT_ON"
+msgid "On"
+msgstr "Activada"
+
+msgctxt "UI_MENU_PREEMPT_INHERIT"
+msgid "Inheritance only"
+msgstr "Solo herencia"
+
+msgctxt "UI_MENU_REPLAY_ASYNC"
+msgid "GPU frame prep on its own thread"
+msgstr "Preparación de fotogramas de GPU en su propio hilo"
+
+msgctxt "UI_MENU_REPLAY_ASYNC_DESC"
+msgid "Prepares frames for the GPU on a separate thread instead of the game thread. Adds up to one frame of latency."
+msgstr "Prepara los fotogramas para la GPU en un hilo aparte en vez de en el hilo del juego. Añade hasta un fotograma de latencia."
+
+msgctxt "UI_MENU_TIMER_1MS"
+msgid "1 ms Windows timer"
+msgstr "Temporizador de Windows de 1 ms"
+
+msgctxt "UI_MENU_TIMER_1MS_DESC"
+msgid "Raises the system timer resolution to 1 ms for steadier frame pacing."
+msgstr "Sube la resolución del temporizador del sistema a 1 ms para un ritmo de fotogramas más estable."
+
+msgctxt "UI_MENU_PIPE_WAIT"
+msgid "Waiting draw handling"
+msgstr "Gestión de dibujos en espera"
+
+msgctxt "UI_MENU_PIPE_WAIT_DESC"
+msgid "Default keeps the current scheduling with a reserved worker for waiting draws; Old (draw) uses the previous scheduling."
+msgstr "Predeterminado mantiene la planificación actual con un trabajador reservado para los dibujos en espera; Viejo (dibujo) usa la planificación anterior."
+
+msgctxt "UI_MENU_PIPE_WAIT_DEFAULT"
+msgid "Default"
+msgstr "Predeterminado"
+
+msgctxt "UI_MENU_PIPE_WAIT_DRAW"
+msgid "Old (draw)"
+msgstr "Viejo (dibujo)"
+
+msgctxt "UI_MENU_PIPE_SKIP"
+msgid "Draws skipped while a pipeline builds"
+msgstr "Dibujos saltados mientras se construye un pipeline"
+
+msgctxt "UI_MENU_PIPE_SKIP_DESC"
+msgid "Which draws are dropped instead of waiting for their pipeline."
+msgstr "Qué dibujos se descartan en vez de esperar a su pipeline."
+
+msgctxt "UI_MENU_PIPE_SKIP_STRICT"
+msgid "Strict"
+msgstr "Estricto"
+
+msgctxt "UI_MENU_PIPE_SKIP_ANY"
+msgid "Any"
+msgstr "Cualquiera"
+
+msgctxt "UI_MENU_PIPE_SKIP_FULLSCREEN"
+msgid "Fullscreen passes"
+msgstr "Pases de pantalla completa"
+
+msgctxt "UI_MENU_LIB_PREBUILD"
+msgid "Stage library prebuild"
+msgstr "Preconstrucción de bibliotecas de etapas"
+
+msgctxt "UI_MENU_LIB_PREBUILD_DESC"
+msgid "Builds shader stage libraries ahead of time in the background."
+msgstr "Construye las bibliotecas de etapas de shaders por adelantado en segundo plano."
+
+msgctxt "UI_MENU_LIB_PREBUILD_THREADS"
+msgid "Stage library prebuild threads"
+msgstr "Hilos de preconstrucción de bibliotecas de etapas"
+
+msgctxt "UI_MENU_LIB_PREBUILD_THREADS_DESC"
+msgid "Threads used for the prebuild; Automatic picks a number from your CPU."
+msgstr "Hilos usados para la preconstrucción; Automático elige un número según tu CPU."
+
+msgctxt "UI_MENU_PIPE_PREBUILD"
+msgid "Pipeline prebuild"
+msgstr "Preconstrucción de pipelines"
+
+msgctxt "UI_MENU_PIPE_PREBUILD_DESC"
+msgid "Builds known pipelines ahead of time."
+msgstr "Construye los pipelines conocidos por adelantado."
+
+msgctxt "UI_MENU_PREWARM_XLATE"
+msgid "Translator prewarm"
+msgstr "Precalentamiento del traductor"
+
+msgctxt "UI_MENU_PREWARM_XLATE_DESC"
+msgid "Threads that translate known shaders at start; Automatic takes half the CPU threads, at most 16."
+msgstr "Hilos que traducen los shaders conocidos al arrancar; Automático toma la mitad de los hilos de CPU, como máximo 16."
+
+msgctxt "UI_MENU_GPL"
+msgid "Graphics pipeline library"
+msgstr "Biblioteca de pipelines gráficos"
+
+msgctxt "UI_MENU_GPL_DESC"
+msgid "Uses the Vulkan pipeline library extension; turn off if your driver misbehaves with it."
+msgstr "Usa la extensión de biblioteca de pipelines de Vulkan; desactívala si tu controlador se comporta mal con ella."
+
+msgctxt "UI_MENU_ASTC"
+msgid "ASTC texture decoding"
+msgstr "Decodificación de texturas ASTC"
+
+msgctxt "UI_MENU_ASTC_DESC"
+msgid "Where compressed ASTC textures are decoded."
+msgstr "Dónde se decodifican las texturas ASTC comprimidas."
+
+msgctxt "UI_MENU_ASTC_AUTO"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt "UI_MENU_ASTC_GPU"
+msgid "GPU shader"
+msgstr "Shader de GPU"
+
+msgctxt "UI_MENU_ASTC_NATIVE"
+msgid "Native"
+msgstr "Nativa"
+
+msgctxt "UI_MENU_ASTC_CPU"
+msgid "CPU"
+msgstr "CPU"
+
+msgctxt "UI_MENU_TEX_COMPRESSION"
+msgid "Texture compression"
+msgstr "Compresión de texturas"
+
+msgctxt "UI_MENU_TEX_COMPRESSION_DESC"
+msgid "How the game's ASTC textures are stored in video memory. BC1 is the lightest, BC3 keeps the alpha channel. Off keeps them uncompressed (RGBA8) and takes much more memory. Takes effect at the next start."
+msgstr "Cómo se guardan las texturas ASTC del juego en la memoria de vídeo. BC1 es lo más ligero, BC3 mantiene el canal alfa. Desactivado las mantiene sin comprimir (RGBA8) y ocupa mucha más memoria. Surte efecto en el próximo arranque."
+
+msgctxt "UI_MENU_TEX_LOD_BIAS"
+msgid "Texture sharpness (LOD bias)"
+msgstr "Nitidez de texturas (sesgo LOD)"
+
+msgctxt "UI_MENU_TEX_LOD_BIAS_DESC"
+msgid "Shifts every texture toward its finer mip levels: negative values make surfaces sharper at a distance, at the cost of some shimmer. Pair it with 16x anisotropy. Takes effect at the next start."
+msgstr "Desplaza cada textura hacia sus niveles mip más finos: los valores negativos hacen las superficies más nítidas a lo lejos, a costa de algo de brillo parpadeante. Combínalo con anisotropía 16x. Surte efecto en el próximo arranque."
+
+msgctxt "UI_MENU_MOUSE_CAMERA"
+msgid "Mouse camera"
+msgstr "Cámara de ratón"
+
+msgctxt "UI_MENU_MOUSE_CAMERA_DESC"
+msgid "How the mouse turns the camera. Sparrow: this port's own conversion, plain and direct. Puddz: the AstralChain-PC port's conversion, with smoothed speed."
+msgstr "Cómo gira la cámara el ratón. Sparrow: la conversión propia de este port, simple y directa. Puddz: la conversión del port AstralChain-PC, con velocidad suavizada."
+
+msgctxt "UI_MENU_MEMORY"
+msgid "GPU memory mode"
+msgstr "Modo de memoria de GPU"
+
+msgctxt "UI_MENU_MEMORY_DESC"
+msgid "How game memory is shared with the GPU."
+msgstr "Cómo se comparte la memoria del juego con la GPU."
+
+msgctxt "UI_MENU_MEMORY_AUTO"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt "UI_MENU_MEMORY_IMPORT"
+msgid "Import"
+msgstr "Importar"
+
+msgctxt "UI_MENU_MEMORY_MIRROR"
+msgid "Mirror"
+msgstr "Espejo"
+
+msgctxt "UI_MENU_MEMORY_VERIFY"
+msgid "Verify"
+msgstr "Verificar"
+
+msgctxt "UI_MENU_TEX_ALIAS"
+msgid "Texture aliasing"
+msgstr "Aliasing de texturas"
+
+msgctxt "UI_MENU_TEX_ALIAS_DESC"
+msgid "A new texture created over a live texture's memory starts with that content instead of empty."
+msgstr "Una textura nueva creada sobre la memoria de una textura viva empieza con ese contenido en vez de vacía."
+
+msgctxt "UI_MENU_TEX_VRAM_PRESSURE"
+msgid "Texture memory limit"
+msgstr "Límite de memoria de texturas"
+
+msgctxt "UI_MENU_TEX_VRAM_PRESSURE_DESC"
+msgid "Percent of video memory above which textures the game released are dropped (they come back from storage when used again). 0 keeps them."
+msgstr "Porcentaje de memoria de vídeo por encima del cual las texturas que el juego liberó se descartan (vuelven del almacenamiento cuando se usan de nuevo). 0 las mantiene."
+
+msgctxt "UI_MENU_ASTC_BC"
+msgid "Compress ASTC to BC"
+msgstr "Comprimir ASTC a BC"
+
+msgctxt "UI_MENU_ASTC_BC_DESC"
+msgid "With the GPU decoder: re-encodes decoded ASTC textures to BC1 when the alpha scan proves them opaque, BC3 otherwise — a quarter to an eighth of the video memory. For GPUs with 4 GB or less; textures look slightly blockier."
+msgstr "Con el decodificador de GPU: recodifica las texturas ASTC decodificadas a BC1 cuando el escaneo alfa demuestra que son opacas, a BC3 si no — de un cuarto a un octavo de la memoria de vídeo. Para GPU de 4 GB o menos; las texturas se ven un poco más en bloques."
+
+msgctxt "UI_MENU_LOD_GUARD"
+msgid "LOD guard"
+msgstr "Guardia LOD"
+
+msgctxt "UI_MENU_LOD_GUARD_DESC"
+msgid "Prevents objects flashing in the wrong place or a flat far field for a frame, by waiting for the game to finish rewriting level-of-detail data before the GPU reads it."
+msgstr "Evita que los objetos parpadeen en el lugar equivocado o un campo lejano plano durante un fotograma, esperando a que el juego termine de reescribir los datos de nivel de detalle antes de que la GPU los lea."
+
+msgctxt "UI_MENU_FIX_C0"
+msgid "Constant buffer fix"
+msgstr "Arreglo del búfer de constantes"
+
+msgctxt "UI_MENU_FIX_C0_DESC"
+msgid "Fills the driver-reserved constant bank c0 (storage sizes, dispatch size, point size, base instance) instead of reading zeros."
+msgstr "Rellena el banco de constantes c0 reservado por el controlador (tamaños de almacenamiento, tamaño de despacho, tamaño de punto, instancia base) en vez de leer ceros."
+
+msgctxt "UI_MENU_FIX_ZERO"
+msgid "Zero new GPU memory"
+msgstr "Memoria de GPU nueva a cero"
+
+msgctxt "UI_MENU_FIX_ZERO_DESC"
+msgid "New GPU memory pools start zero-filled, as Switch memory does."
+msgstr "Los nuevos bloques de memoria de GPU empiezan rellenos de ceros, como la memoria de la Switch."
+
+msgctxt "UI_MENU_BIND_SKIP"
+msgid "Skip repeated binds"
+msgstr "Saltar enlaces repetidos"
+
+msgctxt "UI_MENU_BIND_SKIP_DESC"
+msgid "Optimisation: skips bindings that did not change."
+msgstr "Optimización: salta los enlaces que no cambiaron."
+
+msgctxt "UI_MENU_SHADER_MEMO"
+msgid "Shader memo"
+msgstr "Memo de shaders"
+
+msgctxt "UI_MENU_SHADER_MEMO_DESC"
+msgid "Optimisation: remembers shader lookups."
+msgstr "Optimización: recuerda las búsquedas de shaders."
+
+msgctxt "UI_MENU_PIPE_MEMO"
+msgid "Pipeline memo"
+msgstr "Memo de pipelines"
+
+msgctxt "UI_MENU_PIPE_MEMO_DESC"
+msgid "Optimisation: reuses the previous draw's pipeline when its state repeats."
+msgstr "Optimización: reutiliza el pipeline del dibujo anterior cuando su estado se repite."
+
+msgctxt "UI_MENU_TEX_MEMO"
+msgid "Texture binding memo"
+msgstr "Memo de enlaces de texturas"
+
+msgctxt "UI_MENU_TEX_MEMO_DESC"
+msgid "Optimisation: remembers texture descriptors between draws."
+msgstr "Optimización: recuerda los descriptores de texturas entre dibujos."
+
+msgctxt "UI_MENU_DESC_TEMPLATE"
+msgid "Descriptor templates"
+msgstr "Plantillas de descriptores"
+
+msgctxt "UI_MENU_DESC_TEMPLATE_DESC"
+msgid "Optimisation: updates descriptors in bulk."
+msgstr "Optimización: actualiza descriptores en bloque."
+
+msgctxt "UI_MENU_PUSH_SKIP"
+msgid "Skip repeated push constants"
+msgstr "Saltar constantes push repetidas"
+
+msgctxt "UI_MENU_PUSH_SKIP_DESC"
+msgid "Optimisation: skips push constants that did not change."
+msgstr "Optimización: salta las constantes push que no cambiaron."
+
+msgctxt "UI_MENU_SPLIT_DRAWS"
+msgid "Early GPU submission"
+msgstr "Envío temprano a la GPU"
+
+msgctxt "UI_MENU_SPLIT_DRAWS_DESC"
+msgid "Submits GPU work in parts every N draws between passes so the GPU starts earlier; 0 turns it off."
+msgstr "Envía el trabajo de GPU en partes cada N dibujos entre pases para que la GPU empiece antes; 0 lo desactiva."
+
+msgctxt "UI_MENU_VK_VALIDATION"
+msgid "Validation layer"
+msgstr "Capa de validación"
+
+msgctxt "UI_MENU_VK_VALIDATION_DESC"
+msgid "Checks every Vulkan call and slows the game down a lot."
+msgstr "Comprueba cada llamada Vulkan y ralentiza mucho el juego."
+
+msgctxt "UI_MENU_VK_VALIDATION_MISSING"
+msgid "The validation layer is not installed."
+msgstr "La capa de validación no está instalada."
+
+msgctxt "UI_MENU_VK_DYN_VERTEX"
+msgid "Dynamic vertex state"
+msgstr "Estado de vértices dinámico"
+
+msgctxt "UI_MENU_VK_DYN_VERTEX_DESC"
+msgid "Forces dynamic vertex input on or off; the default depends on the GPU."
+msgstr "Fuerza el estado de entrada de vértices dinámico activado o desactivado; lo predeterminado depende de la GPU."
+
+msgctxt "UI_MENU_VK_DYN_A2C"
+msgid "Dynamic alpha to coverage"
+msgstr "Alfa a cobertura dinámico"
+
+msgctxt "UI_MENU_VK_DYN_A2C_DESC"
+msgid "Forces dynamic alpha to coverage on or off. Default: off on AMD's driver for RDNA 2 and older, which draws characters black with it, on elsewhere."
+msgstr "Fuerza el alfa a cobertura dinámico activado o desactivado. Predeterminado: desactivado en el controlador de AMD para RDNA 2 y anteriores, que con él dibuja los personajes en negro; activado en lo demás."
+
+msgctxt "UI_MENU_VK_SUBGROUP_PIN"
+msgid "Pin subgroup size"
+msgstr "Fijar el tamaño de subgrupo"
+
+msgctxt "UI_MENU_VK_SUBGROUP_PIN_DESC"
+msgid "Fixes the shader subgroup size."
+msgstr "Fija el tamaño de subgrupo de los shaders."
+
+msgctxt "UI_MENU_TRACE"
+msgid "Performance log"
+msgstr "Registro de rendimiento"
+
+msgctxt "UI_MENU_TRACE_DESC"
+msgid "Writes frame timings to a file."
+msgstr "Escribe los tiempos de fotograma en un archivo."
+
+msgctxt "UI_MENU_FLIGHT"
+msgid "Flight recorder"
+msgstr "Registrador de vuelo"
+
+msgctxt "UI_MENU_FLIGHT_DESC"
+msgid "Keeps a short history and saves it when a frame freezes."
+msgstr "Mantiene un historial corto y lo guarda cuando un fotograma se congela."
+
+msgctxt "UI_MENU_FLIGHT_SPIKE_MS"
+msgid "Freeze threshold (ms)"
+msgstr "Umbral de congelamiento (ms)"
+
+msgctxt "UI_MENU_FLIGHT_SPIKE_MS_DESC"
+msgid "Frame time that counts as a freeze."
+msgstr "Tiempo de fotograma que cuenta como congelamiento."
+
+msgctxt "UI_MENU_INPUT_RECORD"
+msgid "Input recording"
+msgstr "Grabación de entrada"
+
+msgctxt "UI_MENU_INPUT_RECORD_DESC"
+msgid "Writes your inputs to a file for bug reports."
+msgstr "Escribe tus entradas en un archivo para informes de errores."
+
+msgctxt "UI_MENU_OPEN_LOG"
+msgid "Open log folder"
+msgstr "Abrir la carpeta de registros"
+
+msgctxt "UI_MENU_OPEN_LOG_DESC"
+msgid "Shows the folder with the log files."
+msgstr "Muestra la carpeta con los archivos de registro."
+
+msgctxt "UI_MENU_COPY_INFO"
+msgid "Copy system info"
+msgstr "Copiar información del sistema"
+
+msgctxt "UI_MENU_COPY_INFO_DESC"
+msgid "Copies GPU, driver, CPU, RAM and changed settings to the clipboard."
+msgstr "Copia la GPU, el controlador, la CPU, la RAM y los ajustes cambiados al portapapeles."
+
+msgctxt "UI_MENU_COPY_INFO_DONE"
+msgid "Copied"
+msgstr "Copiado"
+
+msgctxt "UI_MENU_ACTION_FAILED"
+msgid "did not work"
+msgstr "no funcionó"
+
+msgctxt "UI_MENU_RESET"
+msgid "Reset all settings to defaults"
+msgstr "Restablecer todos los ajustes a los predeterminados"
+
+msgctxt "UI_MENU_RESET_DESC"
+msgid "Applies to every tab."
+msgstr "Se aplica a todas las pestañas."
+
+msgctxt "UI_MENU_RESET_CONFIRM"
+msgid "Reset every setting to its default?"
+msgstr "¿Restablecer cada ajuste a su valor predeterminado?"
+
+msgctxt "UI_MENU_RESET_YES"
+msgid "Reset"
+msgstr "Restablecer"
+
+msgctxt "UI_MENU_RESET_NO"
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgctxt "UI_MENU_OV_FPS"
+msgid "%.0f FPS"
+msgstr "%.0f FPS"
+
+msgctxt "UI_MENU_OV_FRAME_MS"
+msgid "%.1f ms"
+msgstr "%.1f ms"
+
+msgctxt "UI_MENU_OV_GAME_PCT"
+msgid "game %.0f%%"
+msgstr "juego %.0f%%"
+
+msgctxt "UI_MENU_OV_MAX_MS"
+msgid "max %.1f ms"
+msgstr "máx %.1f ms"
+
+msgctxt "UI_MENU_OV_GPU"
+msgid "GPU"
+msgstr "GPU"
+
+msgctxt "UI_MENU_OV_CPU"
+msgid "CPU"
+msgstr "CPU"
+
+msgctxt "UI_MENU_OV_RAM"
+msgid "RAM"
+msgstr "RAM"
+
+msgctxt "UI_MENU_OV_VRAM"
+msgid "VRAM"
+msgstr "VRAM"
+
+msgctxt "UI_MENU_OV_TEMP"
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgctxt "UI_MENU_OV_POWER"
+msgid "Power"
+msgstr "Consumo"
+
+msgctxt "UI_MENU_OV_CLOCK"
+msgid "Clock"
+msgstr "Frecuencia"
+
+msgctxt "UI_MENU_OV_NONE"
+msgid "-"
+msgstr "-"
+
+msgctxt "UI_MENU_OV_REPLAY"
+msgid "GPU frame prep"
+msgstr "Preparación de fotogramas GPU"
+
+msgctxt "UI_MENU_OV_GPU_TIME"
+msgid "GPU busy per frame"
+msgstr "GPU ocupada por fotograma"
+
+msgctxt "UI_MENU_OV_PIPE_WAIT"
+msgid "Pipeline waits"
+msgstr "Esperas de pipeline"
+
+msgctxt "UI_MENU_OV_SHADER_WAIT"
+msgid "Shader waits"
+msgstr "Esperas de shader"
+
+msgctxt "UI_MENU_OV_TEX_UPLOADS"
+msgid "Texture uploads"
+msgstr "Subidas de texturas"
+
+msgctxt "UI_MENU_OV_FMT_PCT"
+msgid "%.0f%%"
+msgstr "%.0f%%"
+
+msgctxt "UI_MENU_OV_FMT_TEMP"
+msgid "%.0f °C"
+msgstr "%.0f °C"
+
+msgctxt "UI_MENU_OV_FMT_POWER"
+msgid "%.0f W"
+msgstr "%.0f W"
+
+msgctxt "UI_MENU_OV_FMT_MHZ"
+msgid "%.0f MHz"
+msgstr "%.0f MHz"
+
+msgctxt "UI_MENU_OV_FMT_GB"
+msgid "%.1f GB"
+msgstr "%.1f GB"
+
+msgctxt "UI_MENU_OV_FMT_GB_OF"
+msgid "/ %.1f GB"
+msgstr "/ %.1f GB"
+
+msgctxt "UI_MENU_OV_GAME_GB"
+msgid "game %.1f GB"
+msgstr "juego %.1f GB"
+
+msgctxt "UI_MENU_OV_FMT_MS"
+msgid "%.2f ms"
+msgstr "%.2f ms"
+
+msgctxt "UI_MENU_OV_PER_FRAME"
+msgid "%.1f per frame"
+msgstr "%.1f por fotograma"
+
+msgctxt "UI_MENU_OV_WINDOW"
+msgid "Window"
+msgstr "Ventana"
+
+msgctxt "UI_MENU_OV_OUTPUT"
+msgid "Game image"
+msgstr "Imagen del juego"
+
+msgctxt "UI_MENU_OV_SCENE"
+msgid "3D scene"
+msgstr "Escena 3D"
+
+msgctxt "UI_MENU_OV_SCALING"
+msgid "Scaling"
+msgstr "Escalado"
+
+msgctxt "UI_MENU_OV_LIMIT"
+msgid "Frame limit"
+msgstr "Límite de fotogramas"
+
+msgctxt "UI_MENU_OV_PRESENT"
+msgid "Presentation"
+msgstr "Presentación"
+
+msgctxt "UI_MENU_OV_TEX"
+msgid "Texture compression"
+msgstr "Compresión de texturas"
+
+msgctxt "UI_MENU_OV_OS"
+msgid "OS"
+msgstr "SO"
+
+msgctxt "UI_MENU_OV_FMT_SIZE"
+msgid "%ux%u"
+msgstr "%ux%u"
+
+msgctxt "UI_MENU_OV_FMT_SCENE"
+msgid "%ux%u, %.0f%%"
+msgstr "%ux%u, %.0f%%"
+
+msgctxt "UI_MENU_OV_FMT_FSR"
+msgid "AMD FSR 1, sharpness %d%%"
+msgstr "AMD FSR 1, nitidez %d%%"
+
+msgctxt "UI_MENU_OV_FMT_AREA"
+msgid "area average, sharpness %d%%"
+msgstr "promedio de área, nitidez %d%%"
+
+msgctxt "UI_MENU_OV_FMT_PRESHARP"
+msgid "RCAS before the HUD, sharpness %d%%"
+msgstr "RCAS antes del HUD, nitidez %d%%"
+
+msgctxt "UI_MENU_OV_SCALE_NONE"
+msgid "none (1:1)"
+msgstr "ninguno (1:1)"
+
+msgctxt "UI_MENU_OV_SCALE_BILINEAR"
+msgid "bilinear"
+msgstr "bilineal"
+
+msgctxt "UI_MENU_TAB_CHEATS"
+msgid "Cheats"
+msgstr "Trucos"
+
+msgctxt "UI_MENU_CHEATS_NONE"
+msgid "No cheats for this game version. A mod's cheats are an Atmosphere cheat file in its cheats folder, named after the game's build: mods\\<mod>\\cheats\\%s. Restart the game to read them. For cheats that change the game's code, the game rebuilds itself at start (a few minutes)."
+msgstr "No hay trucos para esta versión del juego. Los trucos de un mod son un archivo de trucos de Atmosphere en su carpeta cheats, nombrado según la compilación del juego: mods\\<mod>\\cheats\\%s. Reinicia el juego para leerlos. Para los trucos que cambian el código del juego, el juego se reconstruye al arrancar (unos minutos)."
+
+msgctxt "UI_MENU_CHEATS_MOD"
+msgid "%s: %d cheats"
+msgstr "%s: %d trucos"
+
+msgctxt "UI_MENU_CHEATS_REBUILD"
+msgid "Rebuild the game now"
+msgstr "Reconstruir el juego ahora"
+
+msgctxt "UI_MENU_CHEATS_REBUILD_DESC"
+msgid "Some cheats change the game's code and are not built into it: they are new or edited, or their last rebuild failed or was cancelled. Closes the game; the setup builds them in (a few minutes) and starts the game again. Progress since your last save is lost."
+msgstr "Algunos trucos cambian el código del juego y no están construidos en él: son nuevos o editados, o su última reconstrucción falló o se canceló. Cierra el juego; la instalación los construye (unos minutos) y abre el juego de nuevo. Se pierde el progreso desde tu última partida guardada."
+
+msgctxt "UI_MENU_CHEAT_CODE_DESC"
+msgid "Changes the game's code. Switches at once."
+msgstr "Cambia el código del juego. Se activa al momento."
+
+msgctxt "UI_MENU_CHEAT_KEY_DESC"
+msgid "Changes the game's code while you hold %s. Switches at once."
+msgstr "Cambia el código del juego mientras mantienes %s. Se activa al momento."
+
+msgctxt "UI_MENU_CHEAT_DATA_DESC"
+msgid "Writes the game's memory every frame while it is on."
+msgstr "Escribe la memoria del juego cada fotograma mientras está activo."
+
+msgctxt "UI_MENU_CHEAT_MASTER"
+msgid "always on"
+msgstr "siempre activo"
+
+msgctxt "UI_MENU_CHEAT_MASTER_DESC"
+msgid "The file's master code: it is always on."
+msgstr "El código maestro del archivo: está siempre activo."
+
+msgctxt "UI_MENU_CHEAT_RESTORE"
+msgid "not needed"
+msgstr "no necesario"
+
+msgctxt "UI_MENU_CHEAT_RESTORE_DESC"
+msgid "It only writes the game's own code back. Switching a cheat off already does that."
+msgstr "Solo escribe de vuelta el código propio del juego. Desactivar un truco ya hace eso."
+
+msgctxt "UI_MENU_CHEAT_REBUILD"
+msgid "after the rebuild"
+msgstr "tras la reconstrucción"
+
+msgctxt "UI_MENU_CHEAT_REBUILD_DESC"
+msgid "This cheat changes the game's code and is new or edited since the game was built. The game builds it in when it starts next (a few minutes), or use Rebuild the game now."
+msgstr "Este truco cambia el código del juego y es nuevo o editado desde que el juego se construyó. El juego lo construye la próxima vez que arranca (unos minutos), o usa Reconstruir el juego ahora."
+
+msgctxt "UI_MENU_CHEAT_UNSUPPORTED"
+msgid "not supported"
+msgstr "no compatible"
+
+msgctxt "UI_MENU_CHEAT_UNSUPPORTED_DESC"
+msgid "This cheat cannot be used with this version of the game:"
+msgstr "Este truco no se puede usar con esta versión del juego:"
