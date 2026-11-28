@@ -549,9 +549,16 @@ void vk_preset_pass(VkExec *ex) {
         P.stage = 3;   // el primer pase a un cuarto de ancho o menos (el bloom) termina la escena
     }
     if (P.stage == 3) {
-        // el composite: un objetivo HDR del tamaño de la luz con la profundidad de la escena
-        if (ex->pass_ncolor == 1 && c->image && hdr_format(c->format) && z->img == P.depthImg &&
-            c->width == P.light.width && c->height == P.light.height && c->samples <= 1 && !c->is3d)
+        // el composite: un objetivo HDR del tamaño de la luz con la profundidad de la escena, y OTRO
+        // distinto del objetivo de luz: un pase sobre el propio objetivo de luz sigue siendo escena.
+        // Sin esa última condición, un pase pequeño que solo aparece con ciertos ángulos de cámara
+        // (y termina la «escena» antes de tiempo) hacía que el siguiente pase de escena se tomara
+        // por el composite: el seguidor se armaba a mitad de cuadro y el preset caía sobre una
+        // imagen intermedia que el resto del cuadro volvía a dibujar encima, así que el efecto del
+        // preset cambiaba según el ángulo.
+        if (ex->pass_ncolor == 1 && c->image && c->image != P.light.image && hdr_format(c->format) &&
+            z->img == P.depthImg && c->width == P.light.width && c->height == P.light.height &&
+            c->samples <= 1 && !c->is3d)
             P.stage = 4;
         return;
     }
