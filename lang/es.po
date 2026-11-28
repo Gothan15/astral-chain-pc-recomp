@@ -1157,6 +1157,14 @@ msgctxt "UI_MENU_CROUCH_SEPARATE_DESC"
 msgid "Crouching moves to its own button, the Crouch row among the buttons below, and the left stick click only sprints. The game crouches when the stick is clicked standing still and sprints when it is clicked moving; this takes the two apart. While the Crouch button is held the stick reads centred, so moving does not break the crouch."
 msgstr "Agacharse pasa a su propio botón, la fila «Agacharse» entre los botones de abajo, y la pulsación del stick izquierdo solo sirve para correr. El juego agacha cuando se pulsa el stick estando quieto y corre cuando se pulsa en movimiento; esto separa las dos cosas. Mientras mantienes el botón de agacharse, el stick se lee centrado, así que moverte no rompe la postura."
 
+msgctxt "UI_MENU_SPRINT_HOLD"
+msgid "Hold to sprint"
+msgstr "Correr manteniendo"
+
+msgctxt "UI_MENU_SPRINT_HOLD_DESC"
+msgid "The game sprints by toggling: one click of the left stick starts the sprint and the next click stops it. With this on, sprinting lasts only while the click is held: pressing it while moving starts the sprint and letting go stops it. Standing still, the click still crouches, as the game ships."
+msgstr "El juego corre alternando: una pulsación del stick izquierdo empieza la carrera y la siguiente la para. Con esto activado, solo corres mientras mantienes la pulsación: apretarla en movimiento empieza la carrera y soltarla la para. Quieto, la pulsación sigue agachando, como viene el juego."
+
 msgctxt "UI_BINDS_HELP"
 msgid "Select a cell and press A or Enter, then the key, mouse button or controller button. Delete or X clears a cell. A key in use moves here; a controller button swaps with the one it replaces."
 msgstr "Selecciona una celda y pulsa A o Intro, luego la tecla, el botón de ratón o el botón de mando. Supr o X limpia una celda. Una tecla en uso se mueve aquí; un botón de mando se intercambia con el que sustituye."

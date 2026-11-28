@@ -364,6 +364,11 @@ static const char *const text_en[UI_TEXT_COUNT] = {
                                      "standing still and sprints when it is clicked moving; this takes the two apart. "
                                      "While the Crouch button is held the stick reads centred, so moving does not "
                                      "break the crouch.",
+    [UI_MENU_SPRINT_HOLD] = "Hold to sprint",
+    [UI_MENU_SPRINT_HOLD_DESC] = "The game sprints by toggling: one click of the left stick starts the sprint and "
+                                 "the next click stops it. With this on, sprinting lasts only while the click is "
+                                 "held: pressing it while moving starts the sprint and letting go stops it. "
+                                 "Standing still, the click still crouches, as the game ships.",
     [UI_MENU_STICK_SENS] = "Stick camera speed",
     [UI_MENU_STICK_SENS_DESC] = "Multiplies the game's own right-stick camera speed, top speed included, at each of the "
                                 "game's five camera sensitivities. The mouse keeps its own setting.",

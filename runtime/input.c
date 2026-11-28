@@ -306,6 +306,43 @@ static void walk_get(void) {
     }
 }
 
+// ---- correr manteniendo en vez de alternando (AC_SPRINT_HOLD)
+// El juego corre ALTERNANDO: una pulsación del stick izquierdo en movimiento enciende la carrera
+// y la siguiente la apaga. Con el ajuste activo, correr dura solo lo que dure la pulsación: como
+// la carrera del juego se enciende y se apaga por pulsación, el port la traduce a dos pulsos —
+// uno al apretar en movimiento (enciende) y otro al soltar (apaga) — y entre ambos la pulsación
+// no llega. Quieto, la pulsación pasa tal cual: ahí es agacharse, no correr. Va sobre la pulsación
+// ya mezclada y ANTES que el agacharse aparte, para que la pulsación sintética de agacharse no
+// entre en esta traducción.
+static int sprint_hold;                // AC_SPRINT_HOLD; live (cfg_version)
+static unsigned sprint_hold_seen = ~0u;
+static int sprint_h_on;                // la carrera virtual está encendida (ya salió el pulso de encendido)
+static int sprint_h_prev;              // la pulsación del fotograma anterior, para cazar los flancos
+
+static int sprint_hold_get(void) {
+    unsigned ver = cfg_version();
+    if (ver == sprint_hold_seen) return sprint_hold;
+    sprint_hold_seen = ver;
+    sprint_hold = cfg_bool("AC_SPRINT_HOLD");
+    return sprint_hold;
+}
+
+static void sprint_hold_apply(uint64_t *b, const int32_t sl[2]) {
+    int raw = (*b & (1ull << B_STICK_L)) != 0;
+    if (!sprint_hold_get()) { sprint_h_on = 0; sprint_h_prev = raw; return; }
+    if (!sl[0] && !sl[1]) {   // quieto: la pulsación es del juego (agacharse); la carrera se olvida
+        sprint_h_on = 0;
+        sprint_h_prev = raw;
+        return;
+    }
+    int out = 0;
+    if (raw && !sprint_h_prev) { out = 1; sprint_h_on = 1; }                  // al apretar: pulso que enciende
+    else if (!raw && sprint_h_prev && sprint_h_on) { out = 1; sprint_h_on = 0; }   // al soltar: pulso que apaga
+    sprint_h_prev = raw;
+    if (out) *b |= 1ull << B_STICK_L;
+    else *b &= ~(1ull << B_STICK_L);
+}
+
 // ---- agacharse con botón aparte (AC_CROUCH_SEPARATE, la acción B_CROUCH de input_map.h)
 // En el juego, la pulsación del stick izquierdo agacha si el personaje está quieto y hace correr
 // si se mueve: las dos cosas cuelgan del mismo botón. Con el ajuste activo, agacharse pasa a su
@@ -839,6 +876,7 @@ static void poll_merged(int who, uint64_t *buttons, int32_t *lx, int32_t *ly, in
         if (kb && ikb_foreground()) kb_read(&b, sl, sr, &tilt);
         else if (kb) keys_seen_set(0, 0);
     }
+    sprint_hold_apply(&b, sl);
     crouch_apply(&b, sl);
     script_apply(who > 0, &b, sl, sr);
     if (who == (players > 1 ? 0 : -1)) rec_apply(b, sl, sr);
