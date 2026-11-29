@@ -144,7 +144,9 @@ if WIN:
     # to Windows 7, which hides the per-monitor DPI functions gfx_window_win.c and dpi_probe_win.c call.
     RT_FLAGS.append('-D_WIN32_WINNT=0x0A00')
     # -Xlinker passes the map path as one argument; -Wl, would split it at any comma in the build dir path
-    LINK_FLAGS = ['-fuse-ld=lld', '-Wl,--stack,16777216', '-Xlinker', '"--Map=$builddir/totk.map"']   # the map feeds tools/prof_report.py
+    # -mwindows: astralchain.exe is a Windows-subsystem (GUI) program, so Windows opens no console window for it at
+    # launch; runtime/platform/win32.c plat_console_show allocates one only when CONSOLE=1 asks for it.
+    LINK_FLAGS = ['-fuse-ld=lld', '-mwindows', '-Wl,--stack,16777216', '-Xlinker', '"--Map=$builddir/totk.map"']   # the map feeds tools/prof_report.py
     LINK_LIBS = ['-lpsapi', '-lbcrypt', '-lvulkan-1', '-luser32', '-lgdi32', '-ldwmapi', '-limm32', '-lwinmm', '-lole32', '-lSDL3', '-lopus', '-l:libvpx.a', '-l:libzstd.a', '-l:libstdc++.a', '-l:libwinpthread.a']   # ole32: WASAPI (audio_out_win.c); Vulkan back end; libvpx static (movies); libzstd static (resolution.c)
     VMA_INCLUDE = UCRT.parent / 'include' / 'vma'   # vk_mem_alloc.h; MSYS2 package vulkan-memory-allocator
 else:
@@ -663,6 +665,26 @@ JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE = 0x2000
 CREATE_SUSPENDED = 0x4
 
 
+def force_gui_subsystem(exe):
+    """Windows: astralchain.exe must be a GUI-subsystem program, so Windows opens no console window for it at
+    launch (runtime/platform/win32.c's plat_console_show adds one only when CONSOLE=1 asks for it). The link
+    asks for that with -mwindows, but the subsystem is two bytes in the PE header: check them here and fix
+    them if the linker left the console subsystem, so the built exe is GUI by construction."""
+    with open(exe, 'r+b') as f:
+        f.seek(0x3C)
+        pe = int.from_bytes(f.read(4), 'little')   # e_lfanew: the PE header's offset
+        f.seek(pe)
+        if f.read(4) != b'PE\0\0':
+            sys.exit(f'build_game: {exe}: not a PE file; cannot check its subsystem')
+        f.seek(pe + 92)   # 4 (signature) + 20 (COFF header) + 68 into the optional header: Subsystem
+        sub = int.from_bytes(f.read(2), 'little')
+        if sub == 2:   # IMAGE_SUBSYSTEM_WINDOWS_GUI
+            return
+        f.seek(pe + 92)
+        f.write((2).to_bytes(2, 'little'))
+    print(f'build_game: {exe.name}: subsystem was {sub} (console), set to 2 (GUI): no console window at launch')
+
+
 def link_failure(exe):
     """What a failed link left, for its message. A running astralchain.exe locks its file, and only then does the
     message say so: issue #136's link stopped on the linker's own errors, and the old "a running astralchain.exe locks
@@ -1078,6 +1100,8 @@ def main():
     if args.make_runtime_lib:
         print(f'{below_root(exe)}: {mib(exe.stat().st_size)}')
         return
+    if WIN:
+        force_gui_subsystem(exe)   # no console window at launch, whatever the linker made of -mwindows
     for dll in dlls:   # dynamic SDL3 (zlib) and its libiconv (LGPL, unmodified DLL), found next to astralchain.exe
         shutil.copy2(dll, exe.parent / dll.name)
     # Intel XeSS (runtime/vk_xess.c, xess = 1): libxess.dll from toolchain/xess (tools/xess_sdk.py fetches it), loaded at
