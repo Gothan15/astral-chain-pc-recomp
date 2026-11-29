@@ -517,8 +517,8 @@ static void apply(VkExec *ex, const VkExecTarget *pic, const char *via) {
     ex->dirty = VK_EXEC_DIRTY_ALL;
     P.applied = P.frameNo + 1;   // este cuadro ya lleva el preset: ningún camino aplica otra vez
     static int logged[3];
-    int v = via && !strcmp(via, "hud") ? 0 : via && !strcmp(via, "red") ? 2 : 1;
-    if (logged[v] < 4) logged[v]++, rt_log("vk: image preset ELZELDAPA applied via %s on a %ux%u picture", via, pic->width, pic->height);
+    int vi = via && !strcmp(via, "hud") ? 0 : via && !strcmp(via, "red") ? 2 : 1;
+    if (logged[vi] < 4) logged[vi]++, rt_log("vk: image preset ELZELDAPA applied via %s on a %ux%u picture", via, pic->width, pic->height);
 }
 
 // Un objetivo HDR de escena (el de luz y el composite), como scene_color de vk_dlaa.c y vk_ao.c
