@@ -1074,6 +1074,18 @@ def main(argv=None):
         return selftest(layout, args.shots)
     dpi_aware()
     fix_tcl_paths()
+    if not args.rebuild:
+        # The setup updates itself first (installer/selfupdate.py): when the python component waits
+        # staged, the launcher has to apply it before any python runs, so start it again and stop here.
+        # The check must never keep the window from opening: any failure of it opens the window as is.
+        from . import selfupdate
+        try:
+            if selfupdate.check_and_update(layout, args.lang or windows_ui_language()) == selfupdate.RESTART:
+                vuelta = selfupdate.relaunch(layout)
+                if vuelta is not None:
+                    return vuelta
+        except Exception:
+            pass
     root = tk.Tk()
     App(root, args.lang or windows_ui_language(), layout, rebuild=args.rebuild)
     root.mainloop()
