@@ -207,6 +207,14 @@ def check_and_update(layout, lang='en', ventana=True):
         return OK
     if any(c['archivo'] not in assets for c in cambiados):
         return OK
+    if any(c['nombre'] != 'python' for c in cambiados):
+        # The codigo and compilador zips are LZMA (make_release's PARTE_ZIP) and zipfile needs the
+        # lzma module to open them; a Python without it skips the update whole rather than failing
+        # halfway through an extraction. The python zip is deflate and would not need it.
+        try:
+            import lzma  # noqa: F401
+        except ImportError:
+            return OK
     cat = Catalog(lang)
     progreso = _SinVentana()
     if ventana:

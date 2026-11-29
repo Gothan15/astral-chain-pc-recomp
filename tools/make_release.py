@@ -665,6 +665,10 @@ def write_zip(out, path):
 # release and what almost never does, so an installed setup downloads only the parts that changed.
 PARTE_DE_CARPETA = {'python': 'python', 'llvm': 'compilador'}   # top folder -> component; the rest is 'codigo'
 PARTES_ORDEN = ('python', 'compilador', 'codigo')
+# Each component's zip compression: LZMA (as the full zip) except python, whose zip the launcher
+# unpacks with Windows' tar.exe, so it stays deflate. Measured on the 2026-11-29 release: codigo
+# 137.4 MB in deflate, 76.4 MB in LZMA; compilador 79.2 -> 57.5 MB; python would gain only 7 MB.
+PARTE_ZIP = {'python': zipfile.ZIP_DEFLATED, 'compilador': zipfile.ZIP_LZMA, 'codigo': zipfile.ZIP_LZMA}
 
 
 def _contenido(files):
@@ -679,15 +683,16 @@ def _contenido(files):
     return h.hexdigest()
 
 
-def _zip_parte(files, path):
-    """One component zip: deterministic like write_zip, but deflate (Windows' tar.exe also opens it: the
-    launcher unpacks the python part) and with the paths as they hang from the release folder, without
-    the wrapping folder: it unpacks over an installed folder."""
+def _zip_parte(files, path, metodo):
+    """One component zip: deterministic like write_zip, with the paths as they hang from the release
+    folder and without the wrapping folder: it unpacks over an installed folder. The compression is
+    the component's (PARTE_ZIP): LZMA where the setup's own Python unpacks it, deflate for python,
+    which the launcher unpacks with Windows' tar.exe — tar.exe cannot be counted on to open LZMA."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    with zipfile.ZipFile(path, 'w', metodo, compresslevel=9) as z:
         for rel, p in files:
             info = zipfile.ZipInfo(rel, (1980, 1, 1, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = metodo
             info.external_attr = 0o644 << 16
             z.writestr(info, p.read_bytes(), compresslevel=9)
     print(f'{path}: {mib(path.stat().st_size)}')
@@ -713,7 +718,7 @@ def write_partes(out, dest):
     for nombre in PARTES_ORDEN:
         files = grupos[nombre]
         zp = dest / f'Astral.Chain-Setup-{nombre}.zip'
-        _zip_parte(files, zp)
+        _zip_parte(files, zp, PARTE_ZIP[nombre])
         componentes.append({'nombre': nombre, 'archivo': zp.name, 'sha256': sha256_file(zp),
                             'bytes': zp.stat().st_size, 'contenido': _contenido(files)})
     texto = json.dumps({'formato': 1, 'componentes': componentes}, indent=1, ensure_ascii=False) + '\n'
