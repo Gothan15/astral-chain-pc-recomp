@@ -81,7 +81,7 @@ jobs:
 
       - name: Assemble the setup package
         shell: pwsh
-        run: python tools/make_release.py --out "build/release/Astral Chain-Setup" --zip "build/release/Astral.Chain-Setup-main-windows.zip"
+        run: python tools/make_release.py --out "build/release/Astral Chain-Setup" --zip "build/release/Astral.Chain-Setup-main-windows.zip" --partes
 
       - name: Stamp the release tag
         id: tagstamp
@@ -97,4 +97,9 @@ jobs:
           tag_name: ${{ steps.tagstamp.outputs.tag }}
           name: Astral Chain — ${{ steps.tagstamp.outputs.tag }}
           body: Paquete Setup compilado desde la rama main, sobre la base de Sparrow 1.21.0, con prompts de teclado y raton, rueda bindeable, sesgo de LOD, selector de camara de raton Sparrow o Puddz y preset de imagen ELZELDAPA antes del HUD. Se instala como siempre, con tu propia copia del juego; el ejecutable se compila en tu PC durante la instalacion.
-          files: build/release/Astral.Chain-Setup-main-windows.zip
+          files: |
+            build/release/Astral.Chain-Setup-main-windows.zip
+            build/release/Astral.Chain-Setup-codigo.zip
+            build/release/Astral.Chain-Setup-compilador.zip
+            build/release/Astral.Chain-Setup-python.zip
+            build/release/manifiesto.json
