@@ -233,6 +233,11 @@ void vk_hdr_draw(VkExec *ex, const VkPipeInfo *info) {
     // (vk_exec_draw.c tex_info), so that picture, of the window's size, is the scene the window texture holds.
     if (src == vk_dlaa_swap_img && vk_dlaa_swap_pic && t->width > vk_dlaa_swap_w + 1)
         src = vk_dlaa_swap_pic, fmt = VK_FORMAT_R16G16B16A16_SFLOAT, sw = t->width, sh = t->height;
+    // The ELZELDAPA preset's safety net (vk_preset.c): this same one-step blend detection, which does
+    // not follow the preset tracker's whole chain (the chain sometimes does not form on the temporal
+    // upscaler's path, and those frames lost the preset). Noted whether or not frame generation
+    // wants the scene: the preset arms this tracking itself (vk_hdr_present_source).
+    vk_preset_note_blend(t);
     plat_mutex_lock(&rec_lock);
     for (int i = 0; i < nrecs; i++)
         if (recs[i].win == t->image) {
@@ -290,7 +295,7 @@ void vk_hdr_present_source(const VkTexImage *win, VkImage *scene, VkFormat *form
     cap_owed_on = 0;   // a due copy the pass begin never took is stale by the present: drop it
     *scene = VK_NULL_HANDLE;
     if (fg) fg->image = VK_NULL_HANDLE;
-    if (!vk_hdr_wanted() && !(fg && vk_dlssg_scene_wanted())) return;
+    if (!vk_hdr_wanted() && !(fg && vk_dlssg_scene_wanted()) && !vk_preset_wanted()) return;
     vk_hdr_track = 1;
     plat_mutex_lock(&rec_lock);
     int r = -1;

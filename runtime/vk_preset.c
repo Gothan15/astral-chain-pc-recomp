@@ -100,6 +100,14 @@ static struct {
     uint64_t presentedSerial;   // el serial que el último present ya cubrió (vk_preset_present)
     VkImage lastPic;    // la imagen final del último present: la textura de ventana, la misma cada cuadro
     int picFinal;       // la candidata pendiente escribe en lastPic: es la mezcla, y su fin de pase aplica
+    // la red de vk_hdr (vk_preset_note_blend): su detección de la mezcla es de un solo paso (un dibujo
+    // sobre la textura de ventana que muestrea la escena) y es la que el frame generation usa; el
+    // seguidor de arriba sigue la cadena entera y en la ruta del reescalador temporal (FSR 3) hay
+    // cuadros en que no la reconoce, y en esos el preset se quedaba sin aplicar
+    VkExecTarget blendPic;   // el objetivo de ventana de la mezcla que vk_hdr vio en este cuadro
+    int blendSeen;           // esa mezcla se vio y su fin de pase aún no ha pasado
+    VkImage appliedImg;      // la imagen ya tratada en el cuadro en curso (ningún camino aplica dos veces)
+    uint64_t appliedFrame, frameNo;   // el cuadro de esa aplicación y el contador de presents
 } P = {.seen = ~0u};
 
 static int make_pipe(VkCtx *c, Pipe *p, const uint32_t *spv, size_t bytes, const VkDescriptorSetLayoutBinding *b,
@@ -462,13 +470,13 @@ static void run_chain(VkCommandBuffer cb, Set *s, VkImage src, VkImageView sv, u
     }
 }
 
-// Aplica el preset a la imagen final pendiente, en el flujo del cuadro y antes del pase que va a dibujar
-// sobre ella: la cadena de cómputo y, encima, la copia dibujada de vuelta a la imagen del juego.
-static void apply(VkExec *ex) {
+// Aplica el preset a la imagen dada (la final pendiente del seguidor, o la de ventana que vk_hdr
+// detectó), en el flujo del cuadro y antes del pase que va a dibujar sobre ella: la cadena de cómputo
+// y, encima, la copia dibujada de vuelta a la imagen del juego.
+static void apply(VkExec *ex, const VkExecTarget *pic) {
     VkCtx *c = vk_ctx();
     if (!P.tried) init(c);
     if (!P.presetOk || !P.copyOk) return;
-    const VkExecTarget *pic = &P.pic;
     Set *s = ensure_set(c, pic->width, pic->height);
     if (!s) return;
     VkPipeline cp = copy_pipeline(pic->format);
@@ -505,6 +513,7 @@ static void apply(VkExec *ex) {
     if (pic->tex) vk_texture_gpu_written(pic->tex);
     vk_exec_draw_new_cb();   // las tuberías y conjuntos del juego se sustituyeron: el dibujo siguiente ata todo
     ex->dirty = VK_EXEC_DIRTY_ALL;
+    P.appliedImg = pic->image, P.appliedFrame = P.frameNo;   // este cuadro ya lleva el preset en esta imagen
 }
 
 // Un objetivo HDR de escena (el de luz y el composite), como scene_color de vk_dlaa.c y vk_ao.c
@@ -532,8 +541,9 @@ void vk_preset_pass(VkExec *ex) {
     if (P.stage == 5) {
         if (P.presentedSerial >= P.picSerial) {
             P.stage = 0;   // esa imagen ya se presentó: lo pendiente era del cuadro anterior, se descarta
-        } else if (ex->pass_ncolor >= 1 && c->image == P.pic.image) {
-            apply(ex);   // el pase siguiente (el HUD) dibuja sobre la imagen: el preset va primero
+        } else if (ex->pass_ncolor >= 1 && c->image == P.pic.image &&
+                   !(P.appliedFrame == P.frameNo && P.appliedImg == P.pic.image)) {
+            apply(ex, &P.pic);   // el pase siguiente (el HUD) dibuja sobre la imagen: el preset va primero
             P.stage = 6;
             return;
         }
@@ -590,11 +600,38 @@ void vk_preset_pass(VkExec *ex) {
 // este camino no se toma.
 void vk_preset_pass_end(VkExec *ex, int why) {
     read_cfg();
-    if (!P.presetOn || P.stage != 5 || !P.picFinal) return;
+    if (!P.presetOn) return;
     if (why == VK_END_CHAIN || why == VK_END_FEEDBACK || why == VK_BAR_INLINE) return;
-    if (ex->color[0].image != P.pic.image) return;   // el pase que cierra no es el de la mezcla
-    apply(ex);
-    P.stage = 6;
+    if (P.appliedFrame == P.frameNo && P.appliedImg == ex->color[0].image) return;   // ya tratada en este cuadro
+    if (P.stage == 5 && P.picFinal && ex->color[0].image == P.pic.image) {
+        apply(ex, &P.pic);   // el pase que cierra es el de la mezcla del seguidor
+        P.stage = 6;
+        return;
+    }
+    // La red: el seguidor no llegó a la mezcla (en la ruta de FSR 3 su cadena a veces no se forma),
+    // pero vk_hdr sí la vio: el pase que cierra escribió en la textura de ventana muestreando la
+    // escena, así que esa textura ya guarda la imagen terminada sin HUD y el preset va sobre ella.
+    if (P.blendSeen && ex->color[0].image == P.blendPic.image) {
+        apply(ex, &P.blendPic);
+        P.stage = 6;
+        P.blendSeen = 0;
+    }
+}
+
+// Si el preset está activo (vk_hdr.c lo pregunta para seguir la mezcla también por su cuenta).
+int vk_preset_wanted(void) {
+    read_cfg();
+    return P.presetOn;
+}
+
+// vk_hdr vio la mezcla (vk_hdr_draw: un dibujo sobre una textura de ventana que muestrea la escena
+// terminada): se anota su objetivo, y si al cerrar ese pase el preset aún no se ha aplicado en el
+// cuadro, el fin de pase lo aplica sobre esa imagen (la red de vk_preset_pass_end).
+void vk_preset_note_blend(const VkExecTarget *t) {
+    read_cfg();
+    if (!P.presetOn || !t || !t->image) return;
+    P.blendPic = *t;
+    P.blendSeen = 1;
 }
 
 // En cada present (vk_backend.c, con vk_ao_frame): lo pendiente queda cubierto por este present, y los
@@ -602,6 +639,8 @@ void vk_preset_pass_end(VkExec *ex, int why) {
 void vk_preset_present(void) {
     if (P.stage == 5) P.presentedSerial = P.picSerial;
     if (P.stage >= 5 && P.pic.image) P.lastPic = P.pic.image;   // la imagen presentada, para el cuadro que viene
+    P.blendSeen = 0;   // la mezcla anotada era de este cuadro; el que viene la vuelve a anotar
+    P.frameNo++;
     VkCtx *c = vk_ctx();
     if (!c || !P.tried) return;
     for (int i = 0; i < RETIRE_N; i++)
