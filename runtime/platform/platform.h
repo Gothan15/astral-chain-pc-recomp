@@ -110,7 +110,7 @@ uint64_t plat_now_ns(void);               // monotonic, high resolution, arbitra
 uint64_t plat_counter(void);              // the OS's raw monotonic counter (QPC on Windows), plat_counter_hz per second
 uint64_t plat_counter_hz(void);
 void plat_timer_1ms(void);                // asks the OS for timed waits accurate to 1 ms or better (call before threads)
-void plat_console_hide(void);              // Windows: detach the console window (the log file keeps everything); elsewhere nothing
+void plat_console_show(void);              // Windows: give this GUI-subsystem process a console and bind stdio to it (CONSOLE=1); elsewhere nothing
 int plat_power_full(void);                // opts the process out of OS power throttling: 1 done, 0 refused, -1 none here
 // t * num / den for a fixed num / den without a 128-bit division per call (__udivti3 took 5% of the game's running
 // samples through plat_now_ns and rt_ticks): t * q + (t * f >> 64) with q = num / den and f = (num % den) * 2^64 / den.
