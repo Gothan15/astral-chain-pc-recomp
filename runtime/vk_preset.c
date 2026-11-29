@@ -13,7 +13,10 @@
 // un solo objetivo, sin profundidad y con formato de imagen terminada es candidata a ser la mezcla, y
 // la última candidata es la imagen final; cuando el pase siguiente dibuja sobre ella (el HUD), el preset
 // se graba primero en el mismo flujo de comandos. Las pasadas del SMAA de bordes y pesos también son
-// candidatas y se van relevando: solo la última antes del HUD es la buena.
+// candidatas y se van relevando: solo la última antes del HUD es la buena. La imagen final, además, se
+// reconoce sin esperar al HUD: es la textura de ventana, la misma imagen que se presenta cuadro tras
+// cuadro, así que la candidata que escribe en ella es la mezcla seguro — y al cerrar su pase el preset
+// se graba en ese mismo punto (vk_preset_pass_end), dibuje o no dibuje nada encima después.
 //
 // El preset, en el orden del original:
 //   1. Colourfulness -0.30 (shaders/preset_colour.comp): porte de Colourfulness.fx de bacondither
@@ -29,9 +32,10 @@
 // la imagen del juego no admite una copia directa desde otro formato ni escritura por almacenamiento
 // garantizada, y como objetivo de color sí admite que se le dibuje encima.
 //
-// Límites conocidos: con el HUD apagado (AC_HUD=0) ningún pase dibuja sobre la imagen tras la mezcla,
-// así que en esos cuadros el preset no se aplica; y lo que queda pendiente al presentarse el cuadro se
-// descarta (un menú sobre el cuadro congelado no recibe el preset tarde). La clave es AC_POST_PRESET
+// Límites conocidos: el primer cuadro tras arrancar o recrearse la textura de ventana aún no la conoce,
+// así que ese cuadro depende del disparador del HUD, como antes; los cuadros donde la cadena no se forma
+// (los vídeos prerenderizados) no reciben el preset; y lo que queda pendiente al presentarse el cuadro
+// se descarta (un menú sobre el cuadro congelado no recibe el preset tarde). La clave es AC_POST_PRESET
 // (off|elzeldapa, en directo), solo en el ini por ahora: el menú no la muestra.
 #include "vk.h"
 
@@ -94,6 +98,8 @@ static struct {
     uint64_t serial;    // sube con cada imagen final nueva
     uint64_t picSerial; // el serial de la imagen final pendiente
     uint64_t presentedSerial;   // el serial que el último present ya cubrió (vk_preset_present)
+    VkImage lastPic;    // la imagen final del último present: la textura de ventana, la misma cada cuadro
+    int picFinal;       // la candidata pendiente escribe en lastPic: es la mezcla, y su fin de pase aplica
 } P = {.seen = ~0u};
 
 static int make_pipe(VkCtx *c, Pipe *p, const uint32_t *spv, size_t bytes, const VkDescriptorSetLayoutBinding *b,
@@ -568,15 +574,34 @@ void vk_preset_pass(VkExec *ex) {
         if (ex->pass_ncolor == 1 && c->image && !z->image && pic_format(c->format) && c->width >= 640 &&
             c->samples <= 1 && !c->is3d) {
             P.pic = *c, P.picSerial = ++P.serial, P.stage = 5;
+            P.picFinal = P.lastPic && c->image == P.lastPic;   // la que escribe en la ventana es la mezcla
         }
         return;
     }
+}
+
+// El fin de pase de la mezcla (vk_exec_pass_end_why, con el pase ya cerrado): si la candidata pendiente
+// escribe en la textura de ventana, es la imagen final seguro y el preset se aplica al cerrar su pase,
+// sin esperar a que otro pase dibuje encima. Así lo reciben también los cuadros sin HUD: las cinemáticas
+// del motor y el juego con AC_HUD=0, donde antes lo pendiente se descartaba al presentarse. Los fines
+// que reabren el mismo pase (la cadena, el feedback, el trabajo en línea) no cuentan: ese pase volverá
+// a cerrarse con otro motivo, y si nunca lo hace queda el disparador de siempre en vk_preset_pass. Si la
+// textura aún no se conoce (el primer cuadro, o recreada en un cambio de tamaño), picFinal vale 0 y
+// este camino no se toma.
+void vk_preset_pass_end(VkExec *ex, int why) {
+    read_cfg();
+    if (!P.presetOn || P.stage != 5 || !P.picFinal) return;
+    if (why == VK_END_CHAIN || why == VK_END_FEEDBACK || why == VK_BAR_INLINE) return;
+    if (ex->color[0].image != P.pic.image) return;   // el pase que cierra no es el de la mezcla
+    apply(ex);
+    P.stage = 6;
 }
 
 // En cada present (vk_backend.c, con vk_ao_frame): lo pendiente queda cubierto por este present, y los
 // juegos de imágenes retirados envejecen hasta destruirse.
 void vk_preset_present(void) {
     if (P.stage == 5) P.presentedSerial = P.picSerial;
+    if (P.stage >= 5 && P.pic.image) P.lastPic = P.pic.image;   // la imagen presentada, para el cuadro que viene
     VkCtx *c = vk_ctx();
     if (!c || !P.tried) return;
     for (int i = 0; i < RETIRE_N; i++)

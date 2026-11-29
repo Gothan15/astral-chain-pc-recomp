@@ -287,6 +287,9 @@ void vk_exec_oq_resets(VkExec *ex);
 // vk_preset.c, el preset ELZELDAPA: a pass about to begin (sigue la frontera escena/HUD y aplica el preset
 // sobre la imagen terminada antes de que el HUD se dibuje encima)
 void vk_preset_pass(VkExec *ex);
+// vk_preset.c: a pass has just ended (vk_exec_pass_end_why, the pass already closed): applies the preset
+// when the pass that closed is the blend into the window texture, so HUD-less frames get it too
+void vk_preset_pass_end(VkExec *ex, int why);
 void vk_exec_oq_draw(VkExec *ex);
 void vk_exec_oq_pass_end(VkExec *ex);
 // vk_gpuprof.c, AC_GPU_PASSES: GPU time per pass. kind: 0 start of a command buffer, 1 before a pass begins, 2 after
