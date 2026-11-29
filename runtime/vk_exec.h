@@ -201,6 +201,7 @@ void vk_exec_bc_gone(VkImage image);
 // vk_hdr.c: with AC_HDR=1, notes a draw into a presented window texture (vk_hdr_track: set by the first present).
 extern int vk_hdr_track;
 void vk_hdr_draw(VkExec *ex, const VkPipeInfo *info);
+int vk_hdr_is_window(VkImage img);   // a presented window texture on record (vk_hdr.c)
 void vk_hdr_before_draw(VkExec *ex);   // before a draw's pass begins: frame generation's HUD-less copy falls due (vk_hdr.c)
 void vk_hdr_capture_flush(VkExec *ex);   // at the pass begin, after vk_preset_pass: records that due copy (vk_hdr.c)
 // Scissor 0 clipped to the render area of the open pass; extent 0: nothing to draw.
