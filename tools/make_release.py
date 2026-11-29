@@ -661,6 +661,67 @@ def write_zip(out, path):
     print(f'{path}: {mib(path.stat().st_size)}')
 
 
+# The self-update components (installer/selfupdate.py): the folder split into what changes nearly every
+# release and what almost never does, so an installed setup downloads only the parts that changed.
+PARTE_DE_CARPETA = {'python': 'python', 'llvm': 'compilador'}   # top folder -> component; the rest is 'codigo'
+PARTES_ORDEN = ('python', 'compilador', 'codigo')
+
+
+def _contenido(files):
+    """A component's content hash: SHA-256 over its sorted 'path\\0file-hash\\n' lines. It depends on the
+    files alone, not on the zip's bytes, so two builds of the same sources agree on it."""
+    h = hashlib.sha256()
+    for rel, p in files:
+        h.update(rel.encode('utf-8'))
+        h.update(b'\0')
+        h.update(sha256_file(p).encode())
+        h.update(b'\n')
+    return h.hexdigest()
+
+
+def _zip_parte(files, path):
+    """One component zip: deterministic like write_zip, but deflate (Windows' tar.exe also opens it: the
+    launcher unpacks the python part) and with the paths as they hang from the release folder, without
+    the wrapping folder: it unpacks over an installed folder."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for rel, p in files:
+            info = zipfile.ZipInfo(rel, (1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, p.read_bytes(), compresslevel=9)
+    print(f'{path}: {mib(path.stat().st_size)}')
+
+
+def write_partes(out, dest):
+    """--partes: beside the full zip, one zip per self-update component and manifiesto.json.
+
+    The manifest carries each zip's hash and size (to verify a download) and each component's content
+    hash (to decide whether it changed at all). It is also written INTO the folder, so the full zip
+    carries it and an installed setup knows its own components. manifiesto.json itself, temp/ and the
+    updater's staging folder (actualizacion/) belong to no component."""
+    grupos = {nombre: [] for nombre in PARTES_ORDEN}
+    for p in sorted(out.rglob('*')):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(out)
+        if rel.parts[0] in ('temp', 'actualizacion') or rel.as_posix() == 'manifiesto.json' \
+                or '__pycache__' in rel.parts:
+            continue
+        grupos[PARTE_DE_CARPETA.get(rel.parts[0], 'codigo')].append((rel.as_posix(), p))
+    componentes = []
+    for nombre in PARTES_ORDEN:
+        files = grupos[nombre]
+        zp = dest / f'Astral.Chain-Setup-{nombre}.zip'
+        _zip_parte(files, zp)
+        componentes.append({'nombre': nombre, 'archivo': zp.name, 'sha256': sha256_file(zp),
+                            'bytes': zp.stat().st_size, 'contenido': _contenido(files)})
+    texto = json.dumps({'formato': 1, 'componentes': componentes}, indent=1, ensure_ascii=False) + '\n'
+    (out / 'manifiesto.json').write_text(texto, encoding='utf-8', newline='\n')
+    (dest / 'manifiesto.json').write_text(texto, encoding='utf-8', newline='\n')
+    print(f'manifiesto.json: {len(componentes)} componentes')
+
+
 def copy_catalogs(src, dst):
     """lang/*.mo of a release into dst, which keeps no other .mo (the installer does the same, installer/steps.py)."""
     dst.mkdir(parents=True, exist_ok=True)
@@ -711,6 +772,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--out', type=Path, required=True, help='release folder (replaced)')
     ap.add_argument('--zip', type=Path, help='also write the folder as this zip')
+    ap.add_argument('--partes', action='store_true',
+                    help='with --zip: also write the self-update component zips and manifiesto.json beside it')
     ap.add_argument('--prove', action='store_true', help='only run the compile-and-probe check on an existing folder')
     ap.add_argument('--cpu', choices=('v2', 'v3'), default='v3',
                     help='--prove: build and run the check for this CPU level (default v3)')
@@ -738,6 +801,10 @@ def main():
     check_bundle(out)
     drop_bytecode(out)
     sizes(out)
+    if args.partes and not args.zip:
+        sys.exit('--partes needs --zip: the parts are written beside it')
+    if args.partes:
+        write_partes(out, args.zip.resolve().parent)   # before the full zip, so it carries manifiesto.json
     if args.zip:
         write_zip(out, args.zip.resolve())
 
