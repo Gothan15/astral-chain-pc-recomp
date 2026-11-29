@@ -214,6 +214,11 @@ def check_and_update(layout, lang='en', ventana=True):
         try:
             import lzma  # noqa: F401
         except ImportError:
+            try:   # not silently: the note says why this setup stays on the old version
+                with open(root / 'actualizacion.log', 'a', encoding='utf-8') as f:
+                    f.write('update skipped: this Python has no lzma module\n')
+            except OSError:
+                pass
             return OK
     cat = Catalog(lang)
     progreso = _SinVentana()

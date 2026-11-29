@@ -289,13 +289,28 @@ void vk_hdr_capture_flush(VkExec *ex) {
     plat_mutex_unlock(&rec_lock);
 }
 
+// Whether an image is one of the presented window textures on record (vk_preset.c asks: a candidate
+// that writes into a known window is the frame's blend, however the frame was composed).
+int vk_hdr_is_window(VkImage img) {
+    if (!img) return 0;
+    int r = 0;
+    plat_mutex_lock(&rec_lock);
+    for (int i = 0; i < nrecs; i++) r |= recs[i].win == img;
+    plat_mutex_unlock(&rec_lock);
+    return r;
+}
+
 // Also for frame generation (vk_dlssg.c), with or without HDR output: fg, when not NULL, gets the fresh scene whether or not the
 // swapchain is HDR10 (its HUD-less picture), with its format and size.
 void vk_hdr_present_source(const VkTexImage *win, VkImage *scene, VkFormat *format, VkFgScene *fg) {
     cap_owed_on = 0;   // a due copy the pass begin never took is stale by the present: drop it
     *scene = VK_NULL_HANDLE;
     if (fg) fg->image = VK_NULL_HANDLE;
-    if (!vk_hdr_wanted() && !(fg && vk_dlssg_scene_wanted()) && !vk_preset_wanted()) return;
+    // Who wants the scene itself (its outputs are filled only for them) is not who wants the tracking:
+    // the ELZELDAPA preset arms the records and vk_hdr_track for its blend net without asking for a
+    // scene, so an fg picture must not start appearing just because the preset is on.
+    int want = vk_hdr_wanted() || (fg && vk_dlssg_scene_wanted());
+    if (!want && !vk_preset_wanted()) return;
     vk_hdr_track = 1;
     plat_mutex_lock(&rec_lock);
     int r = -1;
@@ -303,8 +318,8 @@ void vk_hdr_present_source(const VkTexImage *win, VkImage *scene, VkFormat *form
         if (recs[i].win == win->image) r = i;
     if (r < 0 && nrecs < 4) r = nrecs++, recs[r].win = win->image, recs[r].src = VK_NULL_HANDLE, recs[r].fresh = 0;
     // only a scene drawn into it since its last present: a movie or loading screen after play has none
-    if (r >= 0 && recs[r].fresh && recs[r].src && vk_hdr_active()) *scene = recs[r].src, *format = recs[r].fmt;
-    if (fg && r >= 0 && recs[r].fresh && recs[r].src) {
+    if (want && r >= 0 && recs[r].fresh && recs[r].src && vk_hdr_active()) *scene = recs[r].src, *format = recs[r].fmt;
+    if (want && fg && r >= 0 && recs[r].fresh && recs[r].src) {
         VkImage cap = vk_dlssg_capture_image();
         if (recs[r].cap == 2 && cap)   // the window texture copied before its HUD (vk_hdr_before_draw)
             fg->image = cap, fg->format = win->format, fg->w = win->width, fg->h = win->height;
