@@ -1062,6 +1062,7 @@ void vk_exec_pass_end_why(VkExec *ex, int why) {
     for (int i = 0; i < 8; i++)
         if (ex->color[i].image) vk_texture_gpu_written(ex->color[i].tex), tfr_note(&ex->color[i], stamp);
     if (ex->depth.image) vk_texture_gpu_written(ex->depth.tex), tfr_note(&ex->depth, stamp);
+    vk_preset_pass_end(ex, why);   // the ELZELDAPA preset: if the pass that closed is the blend, it applies now (vk_preset.c)
 }
 
 VkCommandBuffer vk_exec_inline_begin(int *reopen) {
