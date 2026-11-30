@@ -73,8 +73,9 @@ void rt_fps_rate_s0s1(Cpu *c);      // s0, s1 = s0 * step, s1 * step (a 2D veloc
 void rt_fps_scale_s0(Cpu *c);       // clock scale getter: s0 = [x8+0x1c] * step (a scale per call)
 void rt_fps_step_s0(Cpu *c);        // s0 = step (a fixed 1.0 time per call)
 void rt_fps_talk_scale_s0(Cpu *c);  // talk countdown: s0 = global clock scale * s2 * (ticks in a cutscene at 60, else step)
+void rt_fps_blend_hold_s0(Cpu *c);  // scene parameter blend: s0 = 0 on a frame without a whole tick while it is 1.0 or more
 void rt_fps_sub_w8(Cpu *c);         // sub w8,w8,#1 scaled (no flags), r2 bank of buffer counters
-void rt_fps_up_w9(Cpu *c);          // add w9,w9,#1 scaled (no flags), pad auto-repeat count
+void rt_fps_up_w9(Cpu *c);          // add w9,w9,#1 scaled (no flags), pad auto-repeat count, interface text reveal
 void rt_fps_up_w8(Cpu *c);          // add w8,w8,#1 scaled (no flags), hitstop freeze phase count
 void rt_fps_floor1_w9(Cpu *c);      // sub w9,w9,#1 scaled, at least 1 (no flags), hitstop freeze phase
 void rt_fps_ramp_s1(Cpu *c);        // s1 = s1 * whole ticks, hitstop ramp
