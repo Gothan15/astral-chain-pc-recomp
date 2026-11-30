@@ -8,6 +8,12 @@
 # Changes while the game runs take effect at once. At 60 the in-engine cutscenes run at 60 too, on the real-time clock,
 # so they keep to the voices and music; movies stay at 30.
 # fps = 60
+# Above 60 FPS: EXPERIMENTAL, WORK IN PROGRESS, off by default. 90, 120, 144, 165, 240 or uncapped run gameplay at up to
+# that rate on the 60 fps patch (fps = 60), its speed on the real-time clock; cutscenes stay at 60 and movies at 30.
+# Many timings are still wrong above 60: interface animations, game logic, boss patterns, NPC behaviour and input
+# windows. Known from about 110 fps up: the title screen's ZL + ZR sequence ends about 1.25 s early, and the opening
+# movie cannot be skipped. Changes while the game runs take effect at once.
+# fps_unlock = off
 # Real-time frame step: game speed follows the clock instead of the frame count.
 # realtime = 1
 # Cloth simulation on the real-time clock. Needs realtime = 1.
@@ -390,11 +396,11 @@
 # 0.1.9's xbox_prompts is read as nintendo with prompts = xbox.
 # pad_layout = auto
 # The buttons the game's prompts show: auto (the controller in use: the Xbox or PlayStation mod when built, else
-# Nintendo), nintendo (the game's own), xbox or playstation (the controller button mods, built from emulator mods
-# with tools\make_prompts_folders.py into romfs-patches-xbox and romfs-patches-playstation next to the exe). Each mod
-# is drawn for one layout (a loaded mod forces it: Xbox for the Xbox mod, PlayStation for the PlayStation mod). The
-# PlayStation mod only covers the base and US UI files. Read at start: changing it needs a restart, which the
-# Controls tab offers.
+# Nintendo), nintendo (the game's own), xbox or playstation (the controller button mods, drawn into the game's UI
+# archive by the setup or tools\make_prompts_folders.py: romfs-patches-xbox and romfs-patches-playstation next to the
+# exe). Each mod is drawn for one layout (a loaded mod forces it: Xbox for the Xbox mod, PlayStation for the
+# PlayStation mod). Both cover every game language. Read at start: changing it needs a restart, which the Controls
+# tab offers.
 # prompts = auto
 # Gamepad stick dead zone in percent of full deflection (0 to 50). Raise it for a stick that drifts: inside the circle
 # the stick reads centred, and the rest of its travel is scaled to start there.
