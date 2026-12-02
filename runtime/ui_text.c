@@ -77,6 +77,17 @@ static const char *const text_en[UI_TEXT_COUNT] = {
     // printf format of the overlay line in FPS mode: the frame rate
     [UI_PERF_LINE_FPS] = "%.0f fps",
     [UI_PERF_LINE_FPS_FG] = "%.0f fps (%.0f x%d FG)",
+    [UI_MENU_SHADER_INDICATOR] = "Shader indicator",
+    [UI_MENU_SHADER_INDICATOR_DESC] = "A line in the bottom left corner while shaders are compiled or prepared in the "
+                                      "background. The picture can stutter meanwhile, mostly in the first minutes "
+                                      "after an update of the game or of the graphics driver.",
+    [UI_SHADERS_PREPARING] = "Preparing shaders: %d of %d",
+    [UI_SHADERS_COMPILING] = "Compiling shaders: %d",
+    [UI_SHADERS_BOOT_TITLE] = "Preparing shaders",
+    [UI_SHADERS_BOOT_NOTE] = "This takes longer at the first start after an update of the game or of the graphics "
+                             "driver. The next starts are short.",
+    [UI_SHADERS_BOOT_SHADERS] = "Shaders: %d of %d",
+    [UI_SHADERS_BOOT_PIPELINES] = "Pipelines: %d of %d",
     [UI_MENU_GRAPHICS] = "Picture",
     [UI_MENU_OUTPUT_RES] = "Game resolution",
     [UI_MENU_OUTPUT_RES_DESC] = "The size the game draws its picture and interface in. 1280 x 720 is the lightest, for "
