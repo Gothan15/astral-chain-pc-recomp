@@ -683,22 +683,6 @@ void rt_fps_rate_s0s1(Cpu *c) {
     FP_SETS(1, y);
 }
 
-// The clock's own scale (main+0x91D6F0, `ldr s0, [x8, #0x1c]`), read by what runs while paused: scale * step.
-void rt_fps_scale_s0(Cpu *c) {
-    float s; memcpy(&s, (const uint8_t *)(uintptr_t)c->x[8] + 0x1c, 4);
-    FP_SETS(0, s * rt_fps_step());
-}
-// `fmov s0, #1.0` as a time per call (no clock, or the ignore-pause flag of main+0x3BE5B0): the step.
-void rt_fps_step_s0(Cpu *c) { FP_SETS(0, rt_fps_step()); }
-// Talk countdown (main+0x443EF4): global clock scale * s2 * (whole ticks in a cutscene at 60, else the step).
-void rt_fps_talk_scale_s0(Cpu *c) {
-    uintptr_t holder = *(const volatile uint64_t *)((uintptr_t)MOD_MAIN_BASE + 0xDB8568ull);
-    uintptr_t clk = holder ? *(const uint64_t *)holder : 0;
-    float s = 1.0f;
-    if (clk) memcpy(&s, (const uint8_t *)clk + 0x1c, 4);
-    FP_SETS(0, s * VSF32(2) * (cut60_now ? (float)rt_fps_ticks() : rt_fps_step()));
-}
-
 // The scene parameter blend's countdown (main+0x3FC1CC, `ldr s0, [x21]` before the test that skips the blend's block
 // at 0 or below): the block adds one 30 fps frame of every parameter's change and counts one frame, so it runs on
 // frames with a whole tick only. A countdown below 1.0 is a request to change at once (0.5 under the patch, site
@@ -715,8 +699,7 @@ void rt_fps_sub_w8(Cpu *c) {
 
 // `add w9, w9, #1` (no flags), the pad auto-repeat count: w9 + ticks. A repeat takes the interval off the count, which
 // leaves it at or above the delay, and nothing fires at or below the delay. So a frame without a tick cannot fire twice,
-// unless the interval is 0. Also the interface text reveal's count (main+0x910d44), whose period is 1 or more: it is
-// set back to 0 when it reaches the period, so a frame without a tick cannot reveal twice either.
+// unless the interval is 0.
 void rt_fps_up_w9(Cpu *c) { c->x[9] = (uint32_t)((uint32_t)c->x[9] + rt_fps_ticks()); }
 
 // The hitstop manager's freeze phase: `sub w9,w9,#1` runs only at 2 or more and stays at 1 or above, and `add w8,w8,#1`

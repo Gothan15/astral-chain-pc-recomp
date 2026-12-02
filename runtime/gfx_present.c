@@ -656,8 +656,9 @@ void vk_present_fg(int oob, int more) {
     plat_rmutex_unlock(&g_pl);
 }
 
+// src VK_NULL_HANDLE (gfx_boot_screen): no game picture, the window is cleared to black under the overlay.
 static void present_image(VkImage src, VkImageLayout layout, VkFormat fmt, int w, int h, const int crop[4], int defer) {
-    int general = layout == VK_IMAGE_LAYOUT_GENERAL;
+    int general = layout == VK_IMAGE_LAYOUT_GENERAL, none = src == VK_NULL_HANDLE;
     gfx_window_start();
     VkCtx *c = vk_ctx();
     plat_rmutex_lock(&g_pl);
@@ -700,7 +701,7 @@ static void present_image(VkImage src, VkImageLayout layout, VkFormat fmt, int w
     const char *menu_shot = NULL;
     MenuTarget mt = {c->instance, c->phys, c->device, c->gfx_family, c->gfx_queue,
                      g_sc_hdr ? VK_FORMAT_R8G8B8A8_UNORM : g_sc_fmt, g_sc_ext.width,
-                     g_sc_ext.height, cw, ch, g_scaler, g_blit_more};
+                     g_sc_ext.height, cw, ch, g_scaler, g_blit_more, none};
     // the menu counts a paused game's repeats as frames too, or its test hooks would wait for the game
     uint64_t shown = __atomic_load_n(&gfx_counters.frames, __ATOMIC_RELAXED) +
                      __atomic_load_n(&gfx_counters.repeats, __ATOMIC_RELAXED);
@@ -728,7 +729,7 @@ static void present_image(VkImage src, VkImageLayout layout, VkFormat fmt, int w
     int to[4];   // where the picture goes in the swapchain image: {x, y, w, h}
     gfx_fit_rect(cw, ch, (int)g_sc_ext.width, (int)g_sc_ext.height, to);
     if (general) log_picture(cw, ch, to);
-    if (to[2] != (int)g_sc_ext.width || to[3] != (int)g_sc_ext.height) {   // black bars beside or above and below it
+    if (none || to[2] != (int)g_sc_ext.width || to[3] != (int)g_sc_ext.height) {   // black bars beside or above and below it
         VkClearColorValue black = {.float32 = {0, 0, 0, 1}};
         VkImageSubresourceRange all = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
         vkCmdClearColorImage(cb, dst, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &black, 1, &all);
@@ -741,7 +742,7 @@ static void present_image(VkImage src, VkImageLayout layout, VkFormat fmt, int w
     // swapchain hold PQ code values already (vk_dlssg.c encodes before NGX): they go out as they are.
     int pq = general && g_sc_hdr && vk_dlssg_encoded(src);
     if (pq) vk_hdr_set_scene(VK_NULL_HANDLE, VK_FORMAT_UNDEFINED);   // the encode that would have read it
-    VkImage graded = !general || pq ? VK_NULL_HANDLE
+    VkImage graded = !general || pq || none ? VK_NULL_HANDLE
                      : g_sc_hdr     ? vk_hdr_encode(cb, slot, src, fmt, rect)
                                     : vk_color_record(cb, slot, src, fmt, rect);
     const int grect[4] = {0, 0, cw, ch};
@@ -749,9 +750,9 @@ static void present_image(VkImage src, VkImageLayout layout, VkFormat fmt, int w
     VkFormat pfmt = graded ? VK_FORMAT_R16G16B16A16_SFLOAT : fmt;
     const int *prect = graded ? grect : rect;
     // FSR (AC_UPSCALER) when the picture's rectangle is larger than the crop; else the bilinear blit
-    int fsr = general ? vk_fsr_record(cb, slot, psrc, pfmt, graded ? cw : w, graded ? ch : h, prect, dst, to) : 0;
+    int fsr = general && !none ? vk_fsr_record(cb, slot, psrc, pfmt, graded ? cw : w, graded ? ch : h, prect, dst, to) : 0;
     g_scaler = fsr == 2 ? 3 : fsr ? 2 : vk_fsr_presharp_copied() ? 4 : cw != to[2] || ch != to[3];
-    if (!fsr) {
+    if (!fsr && !none) {
         if (general)   // a GENERAL source (vk_texture.c images): earlier submissions' writes become visible to the blit here
             sync_barrier(cb, psrc, VK_IMAGE_LAYOUT_GENERAL, VK_IMAGE_LAYOUT_GENERAL, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT,
                          VK_ACCESS_2_MEMORY_WRITE_BIT, VK_PIPELINE_STAGE_2_TRANSFER_BIT, VK_ACCESS_2_TRANSFER_READ_BIT);
@@ -850,6 +851,11 @@ static void present_image(VkImage src, VkImageLayout layout, VkFormat fmt, int w
 out:
     plat_rmutex_unlock(&g_pl);
 }
+
+// The boot screen (boot.c, while the guest waits for the shader and pipeline prewarm): the window, opened here if
+// this is its first picture, shows black with the menu's progress panel (ui/menu.cpp boot_draw), or plain black
+// once the preparation is over, until the game's first present. Nothing of the game's is read.
+void gfx_boot_screen(void) { present_image(VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED, VK_FORMAT_UNDEFINED, 1280, 720, NULL, 0); }
 
 void vk_present_image(VkImage src, VkImageLayout layout, VkFormat fmt, int w, int h, const int crop[4]) {
     present_image(src, layout, fmt, w, h, crop, 0);

@@ -210,6 +210,38 @@ msgctxt "UI_PERF_LINE_FPS_FG"
 msgid "%.0f fps (%.0f x%d FG)"
 msgstr "%.0f fps (%.0f x%d FG)"
 
+msgctxt "UI_MENU_SHADER_INDICATOR"
+msgid "Shader indicator"
+msgstr "Indicador de shaders"
+
+msgctxt "UI_MENU_SHADER_INDICATOR_DESC"
+msgid "A line in the bottom left corner while shaders are compiled or prepared in the background. The picture can stutter meanwhile, mostly in the first minutes after an update of the game or of the graphics driver."
+msgstr "Uma linha no canto inferior esquerdo enquanto os shaders são compilados ou preparados em segundo plano. A imagem pode travar nesse meio-tempo, principalmente nos primeiros minutos após uma atualização do jogo ou do driver de vídeo."
+
+msgctxt "UI_SHADERS_PREPARING"
+msgid "Preparing shaders: %d of %d"
+msgstr "Preparando shaders: %d de %d"
+
+msgctxt "UI_SHADERS_COMPILING"
+msgid "Compiling shaders: %d"
+msgstr "Compilando shaders: %d"
+
+msgctxt "UI_SHADERS_BOOT_TITLE"
+msgid "Preparing shaders"
+msgstr "Preparando shaders"
+
+msgctxt "UI_SHADERS_BOOT_NOTE"
+msgid "This takes longer at the first start after an update of the game or of the graphics driver. The next starts are short."
+msgstr "Isso demora mais na primeira inicialização após uma atualização do jogo ou do driver de vídeo. As próximas inicializações são rápidas."
+
+msgctxt "UI_SHADERS_BOOT_SHADERS"
+msgid "Shaders: %d of %d"
+msgstr "Shaders: %d de %d"
+
+msgctxt "UI_SHADERS_BOOT_PIPELINES"
+msgid "Pipelines: %d of %d"
+msgstr "Pipelines: %d de %d"
+
 msgctxt "UI_MENU_GRAPHICS"
 msgid "Picture"
 msgstr "Imagem"

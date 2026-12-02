@@ -339,6 +339,12 @@ A change to the button prompts (`tools/make_prompts_folders.py`, `runtime/romfs.
 `astralchain.exe --probe-cfg`, which checks the prompts pick and folders (input_map.c); a change to the settings
 passes it too.
 
+A change to the boot screen or the shader indicator (`runtime/boot.c` `boot_wait`, `runtime/shader_progress.c`,
+`runtime/ui/menu.cpp`) is checked with a slowed preparation:
+`run_game.py build101 --seconds 30 --env AC_TEST_PREWARM_MS=15:400 --env AC_TEST_BOOT_SHOT=<boot.png> --env
+AC_PRESENT_SHOT=<play.png>` (each boot step sleeps 15 ms, each library step 400 ms): the log says "the prewarm takes
+over 1500 ms: its progress is shown in the window", the first picture shows the panel and the second the corner line.
+
 The lifter (`recomp/`) and the CPU headers (`runtime/cpu.h`, `runtime/simd.h`) are checked against Unicorn. Every lifter
 change passes these, all run with `.venv`:
 

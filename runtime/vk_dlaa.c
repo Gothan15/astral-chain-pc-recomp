@@ -1665,9 +1665,19 @@ void vk_dlaa_pass(VkExec *ex) {
 // nothing. Written at each present on the replay thread, read by the menu's.
 static const char *running;
 
+// The game's SMAA (vk_dlaa_skip_draw, below): a draw of it was met and skipped; the skip was wanted in this frame.
+#define SMAA_MISS_FRAMES 600
+static int smaa_found, smaa_wanted;
+
 // At each present: the backend for the next frame (pick), the texture bias that goes with upscaling, and the frame's
 // state. Returns 1 when the frame that ends here was sharpened before its HUD (sharpen): the present copies it.
 int vk_dlaa_frame(void) {
+    static int smaa_missed;
+    if (smaa_wanted && !smaa_found && ++smaa_missed == SMAA_MISS_FRAMES)
+        rt_log("dlaa: WARNING: no draw of the game's SMAA met in %d frames that wanted it skipped (its fragment shaders "
+               "have other input ids than vk_dlaa.c knows): SMAA stays on, over the upscaler's picture or with "
+               "anti_aliasing = off", SMAA_MISS_FRAMES);
+    smaa_wanted = 0;
     int sharpened = D.sharp_done;
     D.sharp_done = 0;
     D.fg_rep_ok = 0, D.fg_z = VK_NULL_HANDLE;   // frame generation took this frame's (vk_dlaa_fg_inputs)
@@ -1766,45 +1776,28 @@ const char *vk_dlaa_upscaler_name(void) {
 // on a temporally resolved picture only softens it. Upscaling, the edge and weight passes come before the upscaler
 // (vk_dlaa_pass marks the frame resolved where the scene ends) and the blending pass then copies the upscaled picture.
 // With anti_aliasing = off and no upscaler, SMAA's passes are skipped the same way and the blend copies the composite.
-// Shaders are known by the FNV-1a hash of their SPIR-V, as vk_dump.c names them (this runtime's translator's); a
-// translator change gives other hashes and SMAA then stays on, which the log says once.
-#define SMAA_EDGES 0xf1ab7ad6c8883a54ull
-#define SMAA_WEIGHTS 0x62325fa84d2ad3cbull
-
-static uint64_t spirv_hash(const GfxShader *s) {
-    static struct { const GfxShader *s; uint64_t h; } tab[8192];
-    uintptr_t k = ((uintptr_t)s >> 4) * 0x9E3779B97F4A7C15ull;
-    for (uint32_t i = 0, j = (uint32_t)(k >> 51); i < 8192; i++, j = (j + 1) & 8191) {
-        if (tab[j].s == s) return tab[j].h;
-        if (!tab[j].s) {
-            uint64_t words = 0, h = 0xcbf29ce484222325ull;
-            const uint8_t *b = (const uint8_t *)gfx_shader_spirv(s, &words);
-            for (uint64_t n = 0; b && n < words * 4; n++) h = (h ^ b[n]) * 0x100000001b3ull;
-            tab[j].s = s, tab[j].h = h;
-            return h;
-        }
-    }
-    return 0;   // table full: no skip
-}
+// Shaders are known by the first 8 bytes of their input id (gfx_shader.c: sha256 over the guest's code and the
+// answers the shader reads), which is the same on every GPU and under every translator. Up to 1.25.0 they were known
+// by the FNV-1a hash of their SPIR-V, which changes with the translator and with the host's answers to it (gather
+// bias, subgroup size, storage alignment): the constants went stale, nothing was skipped, and anti_aliasing = off
+// showed the same picture as smaa (an upscaler hid it only in part, SMAA softening its picture). An
+// IN_VERSION change in gfx_shader.c gives other ids: a frame dump's passes.txt prints them ("ids"), and the log says
+// once when the skip is wanted and no SMAA draw is met in SMAA_MISS_FRAMES frames (vk_dlaa_frame).
+#define SMAA_EDGES 0xe54be024e2d2b4b3ull
+#define SMAA_WEIGHTS 0xe5a2d4a8f13ce3a1ull
 
 int vk_dlaa_skip_draw(VkExec *ex, const GfxShader *fs) {
-    static int found, reported;
-    static uint64_t evals_seen;
     // SMAA comes after the AA point; only a resolved frame skips it, or every frame with anti_aliasing = off and no
     // upscaler running
     if (!fs || !(D.resolved || (!dl_active() && !cfg_smaa()))) return 0;
-    if (!found && !reported && D.evals - evals_seen > 3600) {
-        reported = 1;
-        rt_log("dlaa: no draw of the game's SMAA found in %llu frames (its fragment shaders have other hashes): SMAA "
-               "stays on over the temporal AA", (unsigned long long)(D.evals - evals_seen));
-    }
-    if (!evals_seen) evals_seen = D.evals;
-    uint64_t h = spirv_hash(fs);
-    int edges = h == SMAA_EDGES, weights = h == SMAA_WEIGHTS;
-    if ((edges || weights) && !found) {
-        found = 1;
-        rt_log("dlaa: the game's SMAA is skipped while the temporal AA runs (fragment shader %016llx)",
-               (unsigned long long)h);
+    smaa_wanted = 1;
+    uint64_t id;
+    memcpy(&id, gfx_shader_input_id(fs), sizeof id);
+    int edges = id == SMAA_EDGES, weights = id == SMAA_WEIGHTS;
+    if ((edges || weights) && !smaa_found) {
+        smaa_found = 1;
+        rt_log("dlaa: the game's SMAA is skipped (%s; fragment shader input id %016llx)",
+               D.resolved ? "the temporal AA runs" : "anti_aliasing = off", (unsigned long long)id);
     }
     if (edges) return 1;
     if (weights) {   // zero weights: the blending pass passes the picture through

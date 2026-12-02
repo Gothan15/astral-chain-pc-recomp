@@ -288,6 +288,23 @@ Every guest thread is a host thread. Astral Chain assumes Horizon's scheduler: t
 - Driver data. The NVN driver keeps a per-stage constant bank (c0) that shaders read for things like point size, dispatch size and base instance. The back end fills it the way the driver does.
 - Shaders: the Ryujinx translator 1.3.2 with MacNativeGames' patches and ours (`tools/xlate/patches/`), built with .NET 10 NativeAOT as `ac_xlate.exe` and run as a separate process. Its SPIR-V goes to Vulkan directly. `tools/prepare_shaders.py` and `astralchain.exe --prepare-shaders` translate and compile the variants of MacNativeGames' shared list ahead of play (29,587 for 1.4.3); the rest are translated on first use and cached on disk.
 - Pipelines: `VK_EXT_graphics_pipeline_library` where the driver has it. Shader stages are compiled ahead into libraries; a draw that meets a new state links them at once (fast link), and an optimised pipeline replaces the linked one when a background thread finishes it. Pipeline keys seen in play are saved and built at boot. A draw whose pipeline is not ready is skipped when one of its pass's targets was rendered in the previous frame, and waits otherwise, so one-shot passes are never lost; a full-screen draw is skipped as well rather than waiting (`AC_PIPE_SKIP`); the stage libraries a waiting draw needs are built on idle workers in parallel (`AC_PIPE_WAIT`). Without the extension, a missing pipeline is built on a worker and the draw waits or is skipped by the same rule.
+- Shader preparation shown in the window (`shader_progress.c`, `boot.c` `boot_wait`, `ui/menu.cpp`). The
+  counts of the boot prewarm were only in the log, which players read in the console window Windows opens beside a
+  console program; that window took the focus from the controller in Steam's Big Picture mode when the game ended.
+  A game started outside a terminal now closes it at start (`console = hide`, the default; `show` keeps it; a start
+  from a terminal keeps the terminal's output), and the window shows the preparation instead. A prewarm longer than
+  1.5 s opens the game's window early with a panel, "Preparing shaders", a bar, and "Shaders: n of m" (recorded
+  shaders loaded, or translated again after a port update) and then "Pipelines: n of m" (recorded pipelines built,
+  slow after a driver update), 20 pictures a second, and a black picture at its end; a shorter one opens the window
+  at the game's first present as before (with warm caches the wait was 1.3 s and 3.0 s in two starts on an RTX A1000
+  laptop, so such a start may show the panel for a moment). In play, `shader_indicator = 1` (the default, a row of the
+  Screen tab) draws one line in the bottom left corner: "Preparing shaders: n of m" while the stage libraries are
+  prebuilt in the background, and "Compiling shaders: n" while draws wait for translations or pipelines, kept 1 s
+  after the last one. Checked with `AC_TEST_PREWARM_MS=15:400`, which makes each step sleep (8.2 s of prewarm):
+  both pictures as described, the game started after it, no validation error. Not checked: an HDR10 swapchain, the
+  SDL window of the Linux build, a real driver update. Left out: making `astralchain.exe` a GUI program, which would
+  also spare the console's first moments, because a terminal neither waits for one nor shows its output, which the
+  probes and scripted checks need.
 - Resolution. Patch sets make the game read its output, swapchain and scene sizes from the patch page
   (MacNativeGames' sites); `resolution.c` sets them from `output_res` and `render_scale` and grows the texture heap
   and the application pool to match. Astral Chain 1.0.1 has no output set: there the `res` set does the same at the
@@ -477,7 +494,11 @@ Every guest thread is a host thread. Astral Chain assumes Horizon's scheduler: t
   alternating per frame), the bloom chain reads it at half size and down, a composite tonemaps, SMAA anti-aliases and
   the HUD is drawn over the result. The AA arms on the first light-target pass after a prepass and runs, in place on
   the light target, at the first pass a quarter as wide (the bloom's third level), so the bloom, the composite and the
-  HUD read the resolved picture; the game's SMAA edge and weight passes are skipped meanwhile. The scene's draws get a
+  HUD read the resolved picture; the game's SMAA edge and weight passes are skipped meanwhile
+  (and in every frame with `anti_aliasing = off` and no upscaler). Their fragment shaders are known by input id, which
+  no translator change or host answer alters; up to 1.25.0 they were known by SPIR-V hash, the constants had gone
+  stale and `off` showed the same picture as `smaa`. The log warns when no SMAA draw is met in 600 frames
+  that wanted it skipped. The scene's draws get a
   sub-pixel Halton viewport jitter. Motion vectors start from the camera: the camera block is the scene draws' vertex c3
   (256 bytes: view, projection, view-projection, inverse view), and one reprojection matrix (last frame's
   view-projection times the inverse of this frame's, in double precision on the CPU) takes every depth pixel to last
@@ -616,10 +637,12 @@ Every guest thread is a host thread. Astral Chain assumes Horizon's scheduler: t
   The first light-target pass with the scene depth after the game's R32F linear-depth pass that writes colour is the
   opaque lighting (in play, every other frame, a pass with its colour writes masked off comes before it); when
   the next pass with other targets begins (or a dispatch or copy comes first), `ao_prep.comp` takes the scene depth to a
-  half-resolution view z, `ao_src.comp` the light target (without the fog) to the light the surfaces send out, at a
-  quarter of the scene's resolution with coarser levels, `ao.comp` searches horizons along 2 or 3 directions within
-  1.5 m and a quarter of the picture's height (GTAO's closed-form integral, a fixed 4x4 pattern), `ao_blur.comp`
-  averages the pattern out at half resolution with depth-aware weights and turns the visibility into the factor on the
+  half-resolution view z and builds a 4-level depth-aware MIP pyramid in shared memory in the same dispatch, `ao_src.comp`
+  (with `ao_mip.comp` for tail levels 4-5) takes the light target (without the fog) to the light the surfaces send out at
+  a quarter of the scene's resolution with coarser levels built on compute, `ao.comp` searches horizons along 2 or 3
+  directions within 1.5 m and a quarter of the picture's height (GTAO's closed-form integral, a fixed 4x4 pattern,
+  sampling mip 0 near and coarser view-z mips for far samples), `ao_blur.comp` averages the pattern out at half
+  resolution through a shared-memory tile with depth-aware weights and turns the visibility into the factor on the
   light by a fixed curve (visibility from 0.9 up is left alone, the rest to the power 1.5, then lifted by the
   multi-bounce fit of Jimenez et al. 2016 with an albedo of 0.3: `AO_OPEN`, `AO_POWER`, `AO_MULTIBOUNCE`), and
   `ao_apply.frag` scales the factor up and multiplies the light target through a blend. Transparents, bloom, tonemap
